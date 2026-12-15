@@ -79,7 +79,7 @@ export default function AdvisoryPage() {
             <h2 className="text-xl font-semibold text-[#193c59]">{t("Soil health")}</h2>
             <p className="mt-3 text-4xl font-bold text-[#087d3b]">{advisory.healthScore}/100</p>
             <p className="mt-1 font-semibold text-[#38556e]">{t(advisory.health)}</p>
-            <p className="mt-3 text-xs leading-5 text-[#718397]">{advisory.scoreMethod}</p>
+            <p className="mt-3 text-xs leading-5 text-[#718397]">{t(advisory.scoreMethod)}</p>
           </section>
           <section className="rounded-3xl border border-[#e0eaf2] bg-white p-6">
             <h2 className="text-xl font-semibold text-[#193c59]">{t("Recommended crops")}</h2>

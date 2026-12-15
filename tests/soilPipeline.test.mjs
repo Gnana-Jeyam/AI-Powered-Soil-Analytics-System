@@ -739,7 +739,7 @@ test("generates dynamically paginated structured PDFs across short, full, and lo
     reportId: "00000000-0000-4000-8000-000000000001",
     sampleId: "SMP-FULL-01",
     userName: "Srinivasan Sundaramoorthy Agricultural Research Consortium Member",
-    userEmail: "srinivasan.long.address@neer-setu-soil-analytics.example.org",
+    userEmail: "srinivasan.long.address@soil-analytics.example.org",
     farmName: "Cauvery Delta Organic Cooperative Agricultural Station",
     fieldName: "North Black Cotton Experimental Block - Sector 4B",
     imageFilename: "black_cotton_field_plot_4b.jpg",
@@ -799,4 +799,45 @@ test("generates dynamically paginated structured PDFs across short, full, and lo
   const fullPages = (fullPdf.toString("latin1").match(/\/Type\s*\/Page\b/g) || []).length;
   assert.ok(Buffer.isBuffer(fullPdf) && fullPdf.length > 8000);
   assert.ok(fullPages >= minimalPages, `Extended report (${fullPages}) should paginate naturally (>= ${minimalPages})`);
+
+  // 3. Language consistency and zero unwanted branding across en, ta, hi, kn
+  for (const lang of ["en", "ta", "hi", "kn"]) {
+    const langPdf = await createStructuredSoilReportPdf({
+      language: lang,
+      reportId: "00000000-0000-4000-8000-000000000009",
+      sampleId: `SMP-LANG-${lang.toUpperCase()}`,
+      userName: "Analyst",
+      userEmail: "analyst@soil-analytics.example.org",
+      farmName: "Cauvery Plot",
+      fieldName: "Sector 1",
+      analysisDateFormatted: "2026-12-15 10:00",
+      generatedAtFormatted: "2026-12-15 12:00",
+      originalImageBuffer: sampleImage,
+      processedImageBuffer: sampleImage,
+      soilTypeDisplay: "Black Soil",
+      soilTypeConfidencePct: "94.2%",
+      soilTypeUncertain: false,
+      deficiencyHeadline: "Nitrogen Deficiency",
+      deficiencyIsMl: true,
+      deficiencyConfidencePct: "96.0%",
+      soilHealthScore: 78,
+      soilQualityCategory: "Good",
+      degradationRiskIndex: 24,
+      degradationRiskCategory: "Low Risk",
+      parameters: { nitrogen: 95, phosphorus: 22, potassium: 165, ph: 6.7, moisture: 32, temperature: 25, organicMatter: 1.8 },
+      labTable: [
+        { parameter: "Nitrogen (N)", measured: "95 mg/kg", reference: ">= 140 mg/kg", status: "Low", interpretation: "Below preliminary cutoff; monitor foliage and plan nitrogen replenishment." },
+      ],
+      gradcamTargetLayer: "features.8",
+      gradcamOverlayBuffer: sampleImage,
+      gradcamHeatmapBuffer: sampleImage,
+      shapContributions: [{ feature: "nitrogen", value: 95, contribution: 1.5 }],
+      priorityActions: ["Nitrogen is below the preliminary screening cutoff. Confirm with a calibrated soil test."],
+    });
+    assert.ok(Buffer.isBuffer(langPdf) && langPdf.length > 8000, `Expected non-empty PDF for ${lang}`);
+    const pageCount = (langPdf.toString("latin1").match(/\/Type\s*\/Page\b/g) || []).length;
+    assert.ok(pageCount >= 2, `Expected multi-page PDF for ${lang}`);
+    const asciiRaw = langPdf.toString("latin1");
+    assert.equal(/neer[\s-]*setu|neeru[\s-]*settu/i.test(asciiRaw), false, `Unwanted branding detected in ${lang} PDF`);
+  }
 });

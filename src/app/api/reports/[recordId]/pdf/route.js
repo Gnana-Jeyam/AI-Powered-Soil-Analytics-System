@@ -4,7 +4,17 @@ import { NextResponse } from "next/server";
 import { getPool } from "@/lib/db";
 import { createStructuredSoilReportPdf } from "@/lib/createReportPdf.mjs";
 import { getAdvisory } from "@/lib/recommendations";
-import { reportSoilClass, reportText } from "@/lib/reportLocalization.mjs";
+import {
+  formatExecutiveSummary,
+  formatImageAndHybridSummary,
+  formatIrrigationSummary,
+  formatKeyFindings,
+  formatLocalizedDateTime,
+  normalizeReportLanguage,
+  reportDeficiencyLabel,
+  reportSoilClass,
+  reportText,
+} from "@/lib/reportLocalization.mjs";
 import { getCurrentUser } from "@/lib/session";
 
 const uuidPattern =
@@ -27,93 +37,119 @@ function buildLabTable(parameters, results, reportEc, text) {
       parameter: text("Nitrogen (N)"),
       measured: `${parameters.nitrogen} mg/kg`,
       reference: ">= 140 mg/kg",
-      status: statusMap.get("nitrogen") || (parameters.nitrogen < 140 ? "Low" : "Good"),
-      interpretation:
+      rawStatus: statusMap.get("nitrogen") || (parameters.nitrogen < 140 ? "Low" : "Good"),
+      status: text(statusMap.get("nitrogen") || (parameters.nitrogen < 140 ? "Low" : "Good")),
+      interpretation: text(
         parameters.nitrogen < 140
           ? "Below preliminary cutoff; monitor foliage and plan nitrogen replenishment."
-          : "Within adequate preliminary screening range for vegetative growth.",
+          : "Within adequate preliminary screening range for vegetative growth."
+      ),
     },
     {
       parameter: text("Phosphorus (P)"),
       measured: `${parameters.phosphorus} mg/kg`,
       reference: ">= 10 mg/kg",
-      status: statusMap.get("phosphorus") || (parameters.phosphorus < 10 ? "Low" : "Good"),
-      interpretation:
+      rawStatus: statusMap.get("phosphorus") || (parameters.phosphorus < 10 ? "Low" : "Good"),
+      status: text(statusMap.get("phosphorus") || (parameters.phosphorus < 10 ? "Low" : "Good")),
+      interpretation: text(
         parameters.phosphorus < 10
           ? "Low available phosphorus; root establishment may benefit from phosphate amendment."
-          : "Sufficient available phosphorus under preliminary screening thresholds.",
+          : "Sufficient available phosphorus under preliminary screening thresholds."
+      ),
     },
     {
       parameter: text("Potassium (K)"),
       measured: `${parameters.potassium} mg/kg`,
       reference: ">= 110 mg/kg",
-      status: statusMap.get("potassium") || (parameters.potassium < 110 ? "Low" : "Good"),
-      interpretation:
+      rawStatus: statusMap.get("potassium") || (parameters.potassium < 110 ? "Low" : "Good"),
+      status: text(statusMap.get("potassium") || (parameters.potassium < 110 ? "Low" : "Good")),
+      interpretation: text(
         parameters.potassium < 110
           ? "Low potassium reserve; may reduce drought and stress tolerance."
-          : "Adequate potassium reserve for crop resilience.",
+          : "Adequate potassium reserve for crop resilience."
+      ),
     },
     {
       parameter: text("Soil pH"),
       measured: `${parameters.ph} pH`,
       reference: "6.0 - 7.5 pH",
-      status:
+      rawStatus:
         statusMap.get("soil ph") ||
         (parameters.ph < 6.0 ? "Acidic" : parameters.ph > 7.5 ? "Alkaline" : "Near Neutral"),
-      interpretation:
+      status: text(
+        statusMap.get("soil ph") ||
+          (parameters.ph < 6.0 ? "Acidic" : parameters.ph > 7.5 ? "Alkaline" : "Near Neutral")
+      ),
+      interpretation: text(
         parameters.ph < 6.0
           ? "Acidic reaction can limit phosphorus availability; check local lime requirements."
           : parameters.ph > 7.5
-          ? "Alkaline reaction can lock micronutrients; organic matter helps buffer pH."
-          : "Near-neutral reaction favorable for nutrient availability.",
+            ? "Alkaline reaction can lock micronutrients; organic matter helps buffer pH."
+            : "Near-neutral reaction favorable for nutrient availability."
+      ),
     },
     {
       parameter: text("Organic Matter"),
       measured: `${parameters.organicMatter}%`,
       reference: ">= 1.5%",
-      status:
+      rawStatus:
         statusMap.get("organic matter") ||
         (parameters.organicMatter < 1.0 ? "Low" : parameters.organicMatter < 1.5 ? "Moderate" : "Good"),
-      interpretation:
+      status: text(
+        statusMap.get("organic matter") ||
+          (parameters.organicMatter < 1.0 ? "Low" : parameters.organicMatter < 1.5 ? "Moderate" : "Good")
+      ),
+      interpretation: text(
         parameters.organicMatter < 1.5
           ? "Incorporating compost, green manure, or crop residue will strengthen water retention."
-          : "Supports healthy microbial activity and aggregate stability.",
+          : "Supports healthy microbial activity and aggregate stability."
+      ),
     },
     {
       parameter: text("Moisture"),
       measured: `${parameters.moisture}%`,
       reference: "20% - 60%",
-      status:
+      rawStatus:
         statusMap.get("moisture") ||
         (parameters.moisture < 20 ? "Low" : parameters.moisture > 70 ? "High" : "Optimal"),
-      interpretation:
+      status: text(
+        statusMap.get("moisture") ||
+          (parameters.moisture < 20 ? "Low" : parameters.moisture > 70 ? "High" : "Optimal")
+      ),
+      interpretation: text(
         parameters.moisture < 20
           ? "Low volumetric soil moisture; supplemental irrigation should be evaluated."
           : parameters.moisture > 70
-          ? "High moisture / saturation; inspect drainage and root aeration."
-          : "Favorable soil moisture range at time of measurement.",
+            ? "High moisture / saturation; inspect drainage and root aeration."
+            : "Favorable soil moisture range at time of measurement."
+      ),
     },
     {
       parameter: text("Temperature"),
       measured: `${parameters.temperature} °C`,
       reference: "15 - 35 °C",
-      status: statusMap.get("temperature") || (parameters.temperature > 38 ? "High" : "Good"),
-      interpretation:
+      rawStatus: statusMap.get("temperature") || (parameters.temperature > 38 ? "High" : "Good"),
+      status: text(statusMap.get("temperature") || (parameters.temperature > 38 ? "High" : "Good")),
+      interpretation: text(
         parameters.temperature > 35
           ? "Elevated soil temperature increases moisture evaporation rate."
-          : "Within normal biological root-zone temperature window.",
+          : "Within normal biological root-zone temperature window."
+      ),
     },
   ];
   if (reportEc !== null && reportEc !== undefined) {
+    const ecRawStatus = reportEc > 4.0 ? "High" : reportEc > 2.0 ? "Slightly Saline" : "Non-Saline";
     rows.push({
-      parameter: "Electrical Conductivity (EC)",
+      parameter: text("Electrical Conductivity (EC)"),
       measured: `${reportEc} dS/m`,
       reference: "< 2.0 dS/m",
-      status: reportEc > 4.0 ? "High" : reportEc > 2.0 ? "Slightly Saline" : "Non-Saline",
-      interpretation:
+      rawStatus: ecRawStatus,
+      status: text(ecRawStatus),
+      interpretation: text(
         reportEc > 2.0
           ? "Elevated soluble salts detected; monitor salt-sensitive crops and leaching."
-          : "Non-saline soil solution safe for general cultivation.",
+          : "Non-saline soil solution safe for general cultivation."
+      ),
     });
   }
   return rows;
@@ -148,7 +184,7 @@ async function readExplainabilityArtifacts(recordId, metadataPath) {
 
 export async function GET(request, { params }) {
   const { recordId } = await params;
-  const language = new URL(request.url).searchParams.get("lang") === "ta" ? "ta" : "en";
+  const language = normalizeReportLanguage(new URL(request.url).searchParams.get("lang"));
   const text = (value) => reportText(value, language);
 
   if (!uuidPattern.test(recordId)) {
@@ -246,45 +282,45 @@ export async function GET(request, { params }) {
       report.explainabilityMetadataPath
     );
 
-    const soilTypeDisplay = report.soilTypePrediction
-      ? reportSoilClass(report.soilTypePrediction.replaceAll("_", " "), language)
-      : report.soilType || "Not Classified";
+    const rawSoilType = report.soilTypePrediction || report.soilType || "Not Classified";
+    const soilTypeDisplay = reportSoilClass(rawSoilType, language);
     const soilTextureDisplay = report.texturePrediction
-      ? report.texturePrediction.replaceAll("_", " ")
-      : "Unavailable (Manual observation required)";
+      ? text(report.texturePrediction.replaceAll("_", " "))
+      : text("Unavailable (Manual observation required)");
+
     const modelVersionParts = [
       report.modelVersion ? `CNN: ${report.modelVersion}` : null,
-      report.mlDeficiencyMethod ? `Deficiency: ${report.mlDeficiencyMethod}` : null,
+      report.mlDeficiencyMethod ? `${text("Nutrient Deficiency Analysis")}: ${report.mlDeficiencyMethod}` : null,
     ].filter(Boolean);
     const modelVersionSummary =
       modelVersionParts.length > 0
         ? modelVersionParts.join(" | ")
-        : report.deficiencyModelName || "Rule-based screening";
+        : report.deficiencyModelName || text("Rule-based screening");
+
     const soilTypeConfidencePct =
       typeof report.soilTypeConfidence === "number"
         ? `${(report.soilTypeConfidence * 100).toFixed(1)}%`
-        : "N/A";
-    const deficiencyHeadline = (
+        : text("Not recorded");
+
+    const rawDeficiencyHeadline = (
       report.mlDeficiencyPrediction ||
       report.deficiencyCategory ||
       "Assessed"
     ).replaceAll("_", " ");
+    const deficiencyHeadline = reportDeficiencyLabel(rawDeficiencyHeadline, language);
+
     const deficiencyConfidencePct =
       typeof report.deficiencyConfidence === "number"
         ? `${(report.deficiencyConfidence * 100).toFixed(1)}%`
-        : "N/A (rule-based cutoff)";
+        : text("N/A (rule-based cutoff)");
 
     const healthScore = report.soilHealthScore ?? advisory.healthScore;
-    const qualityCategory = report.soilQualityCategory || advisory.health;
+    const rawQualityCategory = report.soilQualityCategory || advisory.health;
+    const rawRiskCategory = report.degradationRiskCategory || "Provisional";
 
     const labTable = buildLabTable(parameters, report.results, report.ec, text);
 
-    const irrigationSummary =
-      parameters.moisture < 20
-        ? `Measured moisture (${parameters.moisture}%) is below optimal field range (20%-60%). Schedule scheduled drip/furrow irrigation and apply organic mulching to minimize evaporative loss.`
-        : parameters.moisture > 70
-        ? `Measured moisture (${parameters.moisture}%) is elevated. Verify field surface drainage channels and withhold irrigation until root-zone moisture normalizes.`
-        : `Measured moisture (${parameters.moisture}%) lies within the balanced 20%-60% range. Maintain standard seasonal irrigation scheduling based on evapotranspiration.`;
+    const irrigationSummary = formatIrrigationSummary(language, parameters.moisture);
 
     const fertilizerLines = advisory.fertilizers.flatMap((item) => [
       `${text(item.nutrient)}: ${item.options.map(text).join("; ")}`,
@@ -293,49 +329,77 @@ export async function GET(request, { params }) {
 
     const cropLines = advisory.crops.map((crop) => {
       const matched = crop.matchedChecks.map(text).join(", ") || text("None");
-      return `${text(crop.name)} (${crop.score}% rule match) — Matched: ${matched}`;
+      return `${text(crop.name)} (${crop.score}% ${text("rule match")}) — ${text("Matched")}: ${matched}`;
     });
 
-    const visibleSymptomSummary = report.visibleDeficiencyPrediction
-      ? `${report.visibleDeficiencyPrediction.replaceAll("_", " ")} (${((report.visibleDeficiencyConfidence || 0) * 100).toFixed(1)}%)`
-      : "No leaf deficiency scan recorded";
+    const visibleSymptomClass = report.visibleDeficiencyPrediction || null;
+    const visibleSymptomConfidencePct =
+      typeof report.visibleDeficiencyConfidence === "number"
+        ? `${(report.visibleDeficiencyConfidence * 100).toFixed(1)}%`
+        : null;
 
-    const keyFindings = [
-      `Macronutrient Profile: N=${parameters.nitrogen}, P=${parameters.phosphorus}, K=${parameters.potassium} mg/kg; ${deficiencyHeadline} identified (${report.deficiencyPredictionType === "machine_learning" ? "XGBoost ML" : "Preliminary Rule Screening"}).`,
-      `Soil Reaction & Organic Carbon: pH ${parameters.ph} and Organic Matter ${parameters.organicMatter}%.`,
-      `Visual Soil Classification: ${soilTypeDisplay} (Confidence: ${soilTypeConfidencePct}).`,
-      `Composite Soil Health Score: ${healthScore}/100 (${qualityCategory}).`,
-      ...(report.hybridPrediction
-        ? [`Hybrid Fusion Diagnostic Output: ${report.hybridPrediction.replaceAll("_", " ")} (${((report.hybridConfidence || 0) * 100).toFixed(1)}%).`]
-        : []),
-    ];
+    const isMlDeficiency = report.deficiencyPredictionType === "machine_learning";
+    const keyFindings = formatKeyFindings(language, {
+      parameters,
+      deficiencyHeadline: rawDeficiencyHeadline,
+      isMl: isMlDeficiency,
+      soilTypeDisplay: rawSoilType,
+      soilTypeConfidencePct,
+      healthScore,
+      qualityCategory: rawQualityCategory,
+      hybridPrediction: report.hybridPrediction,
+      hybridConfidence: report.hybridConfidence,
+    });
 
     const priorityActions =
       Array.isArray(report.recommendations) && report.recommendations.length > 0
         ? report.recommendations.map(text)
-        : ["Verify NPK amendment rates with your regional agricultural extension office before application."];
+        : [text("Verify NPK amendment rates with your regional agricultural extension office before application.")];
 
     const indMap = report.individualNutrientPredictions || {};
+    const nStatusRaw = indMap.nitrogen?.status || (parameters.nitrogen < 140 ? "Low" : "Adequate");
+    const pStatusRaw = indMap.phosphorus?.status || (parameters.phosphorus < 10 ? "Low" : "Adequate");
+    const kStatusRaw = indMap.potassium?.status || (parameters.potassium < 110 ? "Low" : "Adequate");
+
     const individualNutrientsList = [
       {
         label: text("Nitrogen (N)"),
         valueDisplay: `${parameters.nitrogen} mg/kg`,
-        status: indMap.nitrogen?.status || (parameters.nitrogen < 140 ? "Low" : "Adequate"),
+        rawStatus: nStatusRaw,
+        status: text(nStatusRaw),
         deficient: Boolean(indMap.nitrogen?.deficient ?? parameters.nitrogen < 140),
       },
       {
         label: text("Phosphorus (P)"),
         valueDisplay: `${parameters.phosphorus} mg/kg`,
-        status: indMap.phosphorus?.status || (parameters.phosphorus < 10 ? "Low" : "Adequate"),
+        rawStatus: pStatusRaw,
+        status: text(pStatusRaw),
         deficient: Boolean(indMap.phosphorus?.deficient ?? parameters.phosphorus < 10),
       },
       {
         label: text("Potassium (K)"),
         valueDisplay: `${parameters.potassium} mg/kg`,
-        status: indMap.potassium?.status || (parameters.potassium < 110 ? "Low" : "Adequate"),
+        rawStatus: kStatusRaw,
+        status: text(kStatusRaw),
         deficient: Boolean(indMap.potassium?.deficient ?? parameters.potassium < 110),
       },
     ];
+
+    const executiveSummary = formatExecutiveSummary(language, {
+      fieldName: report.fieldName,
+      farmName: report.farmName,
+      healthScore,
+      qualityCategory: rawQualityCategory,
+      deficiencyHeadline: rawDeficiencyHeadline,
+      soilTypeDisplay: rawSoilType,
+    });
+
+    const imageAndHybridSummary = formatImageAndHybridSummary(language, {
+      segMethod: report.segmentationMethod || "adaptive_opencv",
+      segConfidence: report.segmentationConfidence,
+      hybridPrediction: report.hybridPrediction,
+      soilTypeDisplay,
+    });
 
     const pdf = await createStructuredSoilReportPdf({
       language,
@@ -347,10 +411,8 @@ export async function GET(request, { params }) {
       farmName: report.farmName,
       fieldName: report.fieldName,
       imageFilename: report.imageFilename || null,
-      analysisDateFormatted: new Date(report.analyzedAt || report.created_at).toLocaleString(
-        language === "ta" ? "ta-IN" : "en-US"
-      ),
-      generatedAtFormatted: new Date().toLocaleString("en-US"),
+      analysisDateFormatted: formatLocalizedDateTime(report.analyzedAt || report.created_at, language),
+      generatedAtFormatted: formatLocalizedDateTime(new Date(), language),
       originalImageBuffer: report.originalImage,
       processedImageBuffer: report.processedImage,
       soilTypeDisplay,
@@ -358,16 +420,21 @@ export async function GET(request, { params }) {
       soilTypeUncertain: Boolean(report.soilTypeUncertain),
       soilTopClasses: Array.isArray(report.soilTopClasses) ? report.soilTopClasses : [],
       textureAvailable: Boolean(report.texturePrediction),
-      soilTextureStatus: report.texturePrediction ? "Verified Model Prediction" : "Unavailable — Manual Observation Required",
+      soilTextureStatus: report.texturePrediction
+        ? text("Verified Model Prediction")
+        : text("Unavailable — Manual Observation Required"),
       soilTextureDisplay,
       modelVersionSummary,
       segmentationMethod: report.segmentationMethod || "adaptive_opencv",
-      visibleSymptomSummary,
+      segmentationConfidence: report.segmentationConfidence,
+      visibleSymptomClass,
+      visibleSymptomConfidencePct,
       deficiencyHeadline,
-      deficiencySourceLabel:
-        report.deficiencyPredictionType === "machine_learning"
-          ? `${report.deficiencyModelName || "Gradient Boosted Classifier"} (Trained ML)`
-          : "Preliminary Rule-Based Screening",
+      deficiencyIsMl: isMlDeficiency,
+      deficiencyModelName: report.deficiencyModelName || null,
+      deficiencySourceLabel: isMlDeficiency
+        ? `${report.deficiencyModelName || "XGBClassifier"} (${text("Trained ML")})`
+        : text("Preliminary Rule-Based Screening"),
       deficiencyConfidencePct,
       deficiencyProvenance: report.deficiencyLabelProvenance || null,
       individualNutrientsList,
@@ -377,13 +444,16 @@ export async function GET(request, { params }) {
           ? `${(report.hybridConfidence * 100).toFixed(1)}%`
           : null,
       soilHealthScore: healthScore,
-      soilQualityCategory: qualityCategory,
+      soilQualityCategoryRaw: rawQualityCategory,
+      soilQualityCategory: text(rawQualityCategory),
       degradationRiskIndex: report.degradationRiskIndex,
-      degradationRiskCategory: report.degradationRiskCategory || "Provisional",
+      degradationRiskCategoryRaw: rawRiskCategory,
+      degradationRiskCategory: text(rawRiskCategory),
       parameters,
       labTable,
-      executiveSummary: `Field plot "${report.fieldName}" (${report.farmName}) recorded a Soil Health Score of ${healthScore}/100 (${qualityCategory}). Primary nutrient status indicates ${deficiencyHeadline}. Soil imaging classifies the specimen as ${soilTypeDisplay}.`,
-      imageAndHybridSummary: `OpenCV preprocessing applied "${report.segmentationMethod || "adaptive_opencv"}"${typeof report.segmentationConfidence === "number" ? ` (${(report.segmentationConfidence * 100).toFixed(1)}% foreground confidence)` : ""}. ${report.hybridPrediction ? `Hybrid fusion combined outputs as: ${report.hybridPrediction.replaceAll("_", " ")}.` : "Image and tabular results are documented independently."}`,
+      executiveSummary,
+      executiveSummaryLocalized: executiveSummary,
+      imageAndHybridSummary,
       gradcamTargetLayer: meta?.targetLayer || null,
       gradcamOverlayBuffer: overlayBuf,
       gradcamHeatmapBuffer: heatmapBuf,

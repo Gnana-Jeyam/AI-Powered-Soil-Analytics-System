@@ -8,8 +8,7 @@ types.
 
 ## Run locally
 
-Requirements: Node.js 20.9+, npm, and either a running PostgreSQL server or
-Docker Compose.
+Requirements: Node.js 20.9+, npm, Python 3.11+, and either a running PostgreSQL server (16/18+) or Docker Compose.
 
 1. If using Docker Compose, copy `.env.example` to `.env`. The example password
    is for local development only. Compose uses port `5433` by default so it
@@ -45,11 +44,23 @@ Docker Compose.
    ```powershell
    npm install
    npm run db:setup
-   py -m venv .venv-ml
-   .\.venv-ml\Scripts\Activate.ps1
-   python -m pip install -r ml_service\requirements.txt
-   deactivate
+   py -3 -m venv .venv-ml
+   .\.venv-ml\Scripts\python.exe -m pip install -r ml_service\requirements.txt
    .\start_project.ps1
+   ```
+
+   If `.env` already exists or you prefer manual startup in two terminals:
+
+   ```powershell
+   # Terminal 1 (FastAPI ML Service on http://127.0.0.1:8000)
+   .\.venv-ml\Scripts\python.exe -m uvicorn ml_service.app:app --host 127.0.0.1 --port 8000
+   # or: npm run ml:serve
+
+   # Terminal 2 (Database migration once + Next.js production or dev server on http://localhost:3000)
+   npm run db:migrate
+   npm run build
+   npm run start
+   # or for development: npm run dev
    ```
 
    `npm run db:setup` securely prompts for your local PostgreSQL administrator
@@ -70,13 +81,7 @@ Docker Compose.
 
 ## Languages
 
-The interface supports English, Hindi, Kannada, and Tamil. Use the language
-switcher in the application header or Settings page; the choice is saved in
-this browser. Tamil includes the static page strings and dynamic crop checks,
-fertilizer guidance, validation messages, and PDF labels. Hindi and Kannada
-cover the main interface, but some detailed dynamic content and PDF text still
-falls back to English. Unrecognized raw model or service diagnostics may also
-remain in English.
+The interface and downloadable PDF reports support **English (`en`)**, **Hindi (`hi`)**, **Kannada (`kn`)**, and **Tamil (`ta`)** across the entire application (`LanguageProvider.jsx` and `reportLocalization.mjs`). Use the language switcher in the header or Settings page; the selection persists in browser `localStorage` and passes `?lang=<en|ta|hi|kn>` to `/api/reports/[recordId]/pdf`. Localized PDFs embed SIL Open Font License Noto fonts from `public/fonts/` (`NotoSans-Regular.ttf`, `NotoSans-Bold.ttf`, `NotoSansTamil-VF.ttf`, `NotoSansDevanagari-VF.ttf`, `NotoSansKannada-VF.ttf`). Only unrecognized raw external diagnostics or numeric measurements stay untranslated.
 
 ## Crop advisory, trends, reports, and PWA
 
@@ -89,12 +94,12 @@ dosages; consult local laboratory and agricultural extension recommendations.
 
 Analysis history supports field filters and displays first-to-last measurement
 changes when at least two records exist. Each saved record has an authenticated
-PDF download containing the account name, farm and field, sample date,
-image-model classification when available, supplied laboratory readings,
-preliminary nutrient assessment and health score, crop rule matches,
-fertilizer guidance, and recorded screening recommendations. Tamil reports
-embed Noto Sans Tamil under the SIL Open Font License. Browser print is also
-available.
+multi-page A4 PDF download containing the account name, farm and field, sample date,
+original & OpenCV-segmented images, Grad-CAM visual explainability (when run),
+image-model soil type classification, supplied laboratory readings,
+preliminary nutrient assessment / ML deficiency classification with SHAP drivers,
+soil health & degradation risk scores, crop rule matches, fertilizer guidance,
+and recorded screening recommendations — with zero external branding (no `NEER-SETU` / `NEERU SETTU` watermarks). Browser print is also available.
 
 The web manifest and service worker provide installation metadata and an offline
 fallback page. The worker does not cache authenticated pages, API responses, or
@@ -116,11 +121,10 @@ The production build does not need a running database.
   percent, and soil temperature in Celsius.
 - Images are validated from their decoded format and pixel dimensions on the
   server, EXIF-rotated, resized to fit 1200x1200, and normalized to JPEG.
-- OpenCV corrects luminance, removes the image background using GrabCut, and
-  saves both the source and processed image bytes with the field history.
+- OpenCV performs white-balance / luminance normalization and adaptive soil-region segmentation (preserving dark soil and full original pixels with safe fallback when background segmentation confidence is low), saving original, segmentation mask, and processed image bytes with the field history.
 - Soil measurements, analysis results, SHA-256 image fingerprints, and recommendations are stored in
   relational PostgreSQL columns and tables (`migrations/001`–`010`) rather than JSON columns. Running
-  `npm run db:migrate` applies migrations cleanly and preserves existing reports. Downloadable 5-page laboratory-grade PDF reports are exposed via `GET /api/reports/[recordId]/pdf`.
+  `npm run db:migrate` applies migrations cleanly and preserves existing reports. Downloadable dynamic multi-page laboratory-grade PDF reports are exposed via `GET /api/reports/[recordId]/pdf`.
 - Reports are shown 50 per page; dashboard totals cover all matching saved
   reports, and farm/field filters support partial, case-insensitive matches.
 - Accounts use scrypt password hashes and expiring, database-backed sessions.
@@ -238,25 +242,12 @@ held-out test metrics and class supports before manually installing it under
 `data/ml/models/image`, then restart the ML service.
 The model's score is uncalibrated and dataset-based; this image classifier is
 experimental and is not a laboratory soil test or certified agronomic advice.
-The grouped-v3 comparison evaluated every model on the same held-out 107-image
-test set. Validation selected the existing active ResNet-50 (macro-F1 0.6387;
-balanced accuracy 0.6522), ahead of the new ResNet-50 candidate (0.6268;
-0.6451) and EfficientNet-B0 candidate (0.5957; 0.6062). On the test set, the
-active model scored 73.83% accuracy, 67.11% balanced accuracy, and 66.09%
-macro-F1. The ResNet-50 candidate scored 74.77%, 67.91%, and 65.96%; EfficientNet-B0
-scored 74.77%, 68.48%, and 67.94%, respectively. Despite EfficientNet-B0's
-higher test macro-F1, it was not selected because its validation metrics were
-lower; the test set is not used for model selection. None of the three achieved
-any Alluvial correct predictions (0/4), so the small test support cannot justify
-an Alluvial performance claim. No candidate was promoted; the active checkpoint
-remains unchanged. The older 70.27% accuracy, 66.31% balanced accuracy, and
-64.24% macro-F1 results from the legacy 111-image split (including 0/5
-Alluvial recall) remain historical only because same-scene near-duplicates
-crossed its partitions. Hash grouping reduces known image duplication but is
-not proof of specimen-level independence; collect more independently sourced
-Alluvial images and validate the split before making broader generalization
-claims. Full comparison results are in
-`data/ml/reports/soil-type-model-comparison-grouped-v3.json`.
+The active trained model inventory (loaded from `data/ml/models/`) and held-out evaluation status are:
+
+- **Soil Type CNN (`data/ml/models/image`, `efficientnet_b0-v3`)**: Temperature-calibrated (`T = 0.875`, uncertainty threshold `0.45`) 7-class soil classifier evaluated on the grouped `107`-image held-out test set (`94.39%` accuracy, `90.56%` balanced accuracy, `90.03%` macro-F1, `98.13%` top-3 accuracy, `0.9804` OVR macro ROC-AUC, `0.0495` ECE). Small-support classes (`alluvial_soil`, `n=4` test samples, F1 `0.4444`; `yellow_soil`, `n=6`; `red_soil`, `n=10`; `mountain_soil`, `n=18`) remain flagged as low-support estimates. An earlier frozen-backbone comparison report (`soil-type-model-comparison-grouped-v3.json`) documented baseline candidates including `resnet50-v1` (`68.22%` validation accuracy / `63.87%` macro-F1), which was outperformed by fine-tuned `efficientnet_b0-v3`.
+- **Visible Plant Nutrient Deficiency Symptom CNN (`data/ml/models/visible_deficiency`, `visible-deficiency-efficientnet-b0-v1`)**: `efficientnet_b0` trained on MIT-licensed `Lettuce-NPK` foliar symptom imagery (`data/curated/visible-deficiency-symptoms/`, classes `Healthy_Leaf`, `Nitrogen_Deficiency`, `Phosphorus_Deficiency`, `Potassium_Deficiency`). Held-out test evaluation (`n=86`): `98.84%` accuracy, `97.73%` balanced accuracy, `98.23%` macro-F1, `0.9998` OVR macro ROC-AUC, with Grad-CAM spatial heatmaps. Foliar symptom screening does not directly measure soil laboratory NPK concentration.
+- **Gradient-Boosted Nutrient Deficiency Classifier (`data/ml/models/tabular`, `XGBClassifier`, `xgboost-v1`)**: Calibrated 5-class classifier (`Multiple_Nutrient_Deficiencies`, `Nitrogen_Deficiency`, `No_Detected_Deficiency`, `Phosphorus_Deficiency`, `Potassium_Deficiency`) using 6 features (`nitrogen`, `phosphorus`, `potassium`, `ph`, `ec`, `organicMatter`) trained on 1,156 cleaned Nashik samples labeled from ICAR Soil Health Card thresholds (`agronomic_threshold_derived` provenance; 5-fold stratified CV macro-F1 `0.9991`, held-out `n=232` test accuracy/macro-F1 `1.0` due to deterministic ICAR-threshold ground truth). Includes live per-sample `TreeExplainer` SHAP contributions via `POST /explain/shap`.
+- **Soil Texture CNN (`soilTextureClassification.available: false`)**: Deliberately disabled rather than inferred from soil-type or civil-engineering labels. Candidate repositories inspected (`phd-latha/latha-soil` with no open redistribution license and 23 exact duplicates; `INSA` civil-engineering soils) do not provide licensed agricultural texture ground truth. Users can optionally select field texture manually during analysis.
 
 USDA-NRCS [SSURGO](https://www.nrcs.usda.gov/resources/data-and-reports/soil-survey-geographic-database-ssurgo)
 and ICAR-NBSS&LUP [BHOOMI](https://bhoomigeoportal-nbsslup.in/) currently
@@ -266,20 +257,6 @@ products are intentionally excluded from photo-model training; using rendered
 map tiles as soil photos would train on cartographic styling instead of soil
 appearance. Add either institution as an image source only after a labeled
 photo dataset and its explicit training-use terms have been verified.
-
-No validated agricultural soil-texture or plant nutrient-symptom image model is
-configured. The local [`tn-ap-soil` image repository](https://github.com/phd-latha/latha-soil)
-contains 263 candidate texture-labeled images, but has no license, label-
-collection method, or image-level source provenance; it also contains 23 exact
-duplicate copies. It is not eligible for training until those terms and labels
-are verified. The external [Lettuce-NPK repository](https://github.com/ethanclewis/Lettuce-NPK)
-describes 208 images (12 healthy, 58 nitrogen-deficient, 66 phosphorus-
-deficient, and 72 potassium-deficient), but provides no redistribution license
-or adequate confirmation of the visual labels against plant/soil laboratory
-records. It is not downloaded or used. The INSA data contains civil-engineering
-materials, not agricultural texture ground truth. Texture and visible-
-deficiency capabilities therefore remain explicitly unavailable rather than
-being inferred from soil-type or disease labels.
 
 The existing `data/curated-soil-types` export predates preprocessing for every
 JPEG. Regenerate it to the ignored `data/curated/soil-types-7class` directory
@@ -436,9 +413,8 @@ are explicitly marked uncalibrated. Hybrid prediction remains unavailable
 until both modalities have the same validated target/classes, calibrated
 scores, and matching validation-calibrated fusion weights.
 
-Run the ML service tests with:
+Run the ML service tests with (activate `.venv-ml` or invoke its Python directly):
 
 ```powershell
-python -m pip install -r ml_service\test-requirements.txt
-python -m unittest discover -s ml_service\tests
+.\.venv-ml\Scripts\python.exe -u -m unittest discover -s ml_service\tests -v
 ```

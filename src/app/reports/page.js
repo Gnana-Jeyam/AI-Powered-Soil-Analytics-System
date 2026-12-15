@@ -354,7 +354,7 @@ export default function ReportsPage() {
                       )}
                       {report.mlPredictions?.hybrid?.prediction && (
                         <p className="mt-1 text-xs font-medium text-[#193c59]">
-                          {t("Hybrid Diagnostic Fusion")}: {report.mlPredictions.hybrid.prediction}
+                          {t("Hybrid Diagnostic Fusion")}: {t(report.mlPredictions.hybrid.prediction)}
                           {typeof report.mlPredictions.hybrid.confidence === "number"
                             ? ` (${(report.mlPredictions.hybrid.confidence * 100).toFixed(1)}%)`
                             : ""}
