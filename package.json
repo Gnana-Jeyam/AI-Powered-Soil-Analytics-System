@@ -4,14 +4,24 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint"
+    "ml:serve": "node scripts/run-ml-service.mjs",
+    "lint": "eslint",
+    "test": "node --test",
+    "db:setup": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-local-database.ps1",
+    "db:migrate": "node --env-file=.env scripts/migrate.mjs",
+    "dataset:download": "node scripts/download-insa-dataset.mjs",
+    "dataset:curate": "node scripts/curate-dataset.mjs"
   },
   "dependencies": {
+    "@techstark/opencv-js": "^5.0.0-release.1",
     "next": "16.4.6",
+    "pdfkit": "^0.21.0",
+    "pg": "^8.23.1",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "sharp": "^0.35.5"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

@@ -1,0 +1,34 @@
+{
+  "target_column": "Deficiency_Category",
+  "dataset_sha256": "063369912872888b443a698ec016b038057be08764b1cbd6c3e17a650be7b5d8",
+  "group_column": "Sample_ID",
+  "label_provenance": "agronomic_threshold_derived",
+  "source_reference": "Damini Jadhav, Nashik Soil Sample Analysis (CC0, Kaggle) + ICAR/Soil Health Card threshold-derived classes",
+  "label_definition": "Rule-derived classes from measured soil test values using documented preliminary cutoffs (N < 140 mg/kg, P < 10 mg/kg, K < 110 mg/kg). Clearly distinguished from laboratory crop-response deficiency trials.",
+  "diagnosis_method": "Agronomic reference threshold labeling (Van Bemmelen OC*1.724 OM conversion; ICAR/SHC cutoffs)",
+  "lab_method": "Reported Indian soil test workbook (exact extraction reagent and sampling depth undocumented in upstream CC0 source)",
+  "sampling_depth": "Undocumented in upstream source (assumed plough layer 0-15 cm)",
+  "reviewer": "Automated dataset preparation pipeline (audited 2026-12-08)",
+  "reviewed_at": "2026-12-08",
+  "feature_units": {
+    "nitrogen": "mg/kg",
+    "phosphorus": "mg/kg",
+    "potassium": "mg/kg",
+    "ph": "pH",
+    "ec": "dS/m",
+    "organicMatter": "%"
+  },
+  "summary": {
+    "rawRows": 1239,
+    "cleanRows": 1158,
+    "droppedCorruptPhRows": 4,
+    "duplicatesRemoved": 77,
+    "classCounts": {
+      "No_Detected_Deficiency": 425,
+      "Multiple_Nutrient_Deficiencies": 380,
+      "Phosphorus_Deficiency": 196,
+      "Potassium_Deficiency": 101,
+      "Nitrogen_Deficiency": 56
+    }
+  }
+}

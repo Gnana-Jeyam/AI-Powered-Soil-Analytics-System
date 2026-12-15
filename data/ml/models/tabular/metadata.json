@@ -1,0 +1,1010 @@
+{
+  "task": "classification",
+  "target": "Deficiency_Category",
+  "target_column": "Deficiency_Category",
+  "target_meaning": "ICAR reference-threshold nutrient deficiency category (distinguished from laboratory crop-response deficiency trials)",
+  "feature_names": [
+    "nitrogen",
+    "phosphorus",
+    "potassium",
+    "ph",
+    "ec",
+    "organicMatter"
+  ],
+  "numeric_features": [
+    "nitrogen",
+    "phosphorus",
+    "potassium",
+    "ph",
+    "ec",
+    "organicMatter"
+  ],
+  "categorical_features": [],
+  "classes": [
+    "Multiple_Nutrient_Deficiencies",
+    "Nitrogen_Deficiency",
+    "No_Detected_Deficiency",
+    "Phosphorus_Deficiency",
+    "Potassium_Deficiency"
+  ],
+  "model_name": "XGBClassifier",
+  "model_version": "xgboost-v1",
+  "training_scope": "nashik-soil-sample-analysis",
+  "preprocessing": {
+    "imputation": "median (numeric), most_frequent (categorical)",
+    "outlier_clipping": "domain_bounds",
+    "scaling": "RobustScaler",
+    "categorical_encoding": "none",
+    "summary": {
+      "raw_rows": 1158,
+      "retained_rows": 1156,
+      "duplicates_removed": 2,
+      "missing_values": {
+        "Deficiency_Category": 0,
+        "Sample_ID": 0,
+        "nitrogen": 0,
+        "phosphorus": 0,
+        "potassium": 0,
+        "ph": 0,
+        "ec": 0,
+        "organicMatter": 0
+      },
+      "out_of_bounds_summary": {
+        "nitrogen": {
+          "non_numeric_coerced": 0,
+          "out_of_domain_clipped": 0
+        },
+        "phosphorus": {
+          "non_numeric_coerced": 0,
+          "out_of_domain_clipped": 0
+        },
+        "potassium": {
+          "non_numeric_coerced": 0,
+          "out_of_domain_clipped": 0
+        },
+        "ph": {
+          "non_numeric_coerced": 0,
+          "out_of_domain_clipped": 0
+        },
+        "ec": {
+          "non_numeric_coerced": 0,
+          "out_of_domain_clipped": 0
+        },
+        "organicMatter": {
+          "non_numeric_coerced": 0,
+          "out_of_domain_clipped": 0
+        }
+      },
+      "iqr_outlier_counts": {
+        "nitrogen": 14,
+        "phosphorus": 42,
+        "potassium": 1,
+        "ph": 35,
+        "ec": 10,
+        "organicMatter": 38
+      },
+      "class_distribution": {
+        "No_Detected_Deficiency": 424,
+        "Multiple_Nutrient_Deficiencies": 380,
+        "Phosphorus_Deficiency": 195,
+        "Potassium_Deficiency": 101,
+        "Nitrogen_Deficiency": 56
+      },
+      "imbalance_ratio": 7.571428571428571
+    }
+  },
+  "dataset": {
+    "file_name": "nashik_deficiency_icar_labeled.csv",
+    "sha256": "063369912872888b443a698ec016b038057be08764b1cbd6c3e17a650be7b5d8",
+    "rows": 1156,
+    "group_column": "Sample_ID",
+    "groups": 1156
+  },
+  "source": {
+    "id": "nashik-soil-sample-analysis",
+    "license": "CC0: Public Domain (labels: ICAR agronomic threshold-derived)",
+    "attribution": "Damini Jadhav, Nashik Soil Sample Analysis (CC0) + ICAR/SHC agronomic threshold classes"
+  },
+  "label_verification": {
+    "target_column": "Deficiency_Category",
+    "dataset_sha256": "063369912872888b443a698ec016b038057be08764b1cbd6c3e17a650be7b5d8",
+    "group_column": "Sample_ID",
+    "label_provenance": "agronomic_threshold_derived",
+    "source_reference": "Damini Jadhav, Nashik Soil Sample Analysis (CC0, Kaggle) + ICAR/Soil Health Card threshold-derived classes",
+    "label_definition": "Rule-derived classes from measured soil test values using documented preliminary cutoffs (N < 140 mg/kg, P < 10 mg/kg, K < 110 mg/kg). Clearly distinguished from laboratory crop-response deficiency trials.",
+    "diagnosis_method": "Agronomic reference threshold labeling (Van Bemmelen OC*1.724 OM conversion; ICAR/SHC cutoffs)",
+    "lab_method": "Reported Indian soil test workbook (exact extraction reagent and sampling depth undocumented in upstream CC0 source)",
+    "sampling_depth": "Undocumented in upstream source (assumed plough layer 0-15 cm)",
+    "reviewer": "Automated dataset preparation pipeline (audited 2026-12-08)",
+    "reviewed_at": "2026-12-08",
+    "feature_units": {
+      "nitrogen": "mg/kg",
+      "phosphorus": "mg/kg",
+      "potassium": "mg/kg",
+      "ph": "pH",
+      "ec": "dS/m",
+      "organicMatter": "%"
+    },
+    "summary": {
+      "rawRows": 1239,
+      "cleanRows": 1158,
+      "droppedCorruptPhRows": 4,
+      "duplicatesRemoved": 77,
+      "classCounts": {
+        "No_Detected_Deficiency": 425,
+        "Multiple_Nutrient_Deficiencies": 380,
+        "Phosphorus_Deficiency": 196,
+        "Potassium_Deficiency": 101,
+        "Nitrogen_Deficiency": 56
+      }
+    }
+  },
+  "probabilities_calibrated": true,
+  "algorithm_availability": {
+    "XGBoost": true,
+    "LightGBM": true,
+    "CatBoost": false,
+    "HistGradientBoosting": true,
+    "RandomForest": true
+  },
+  "overfitting_diagnostics": {
+    "train_accuracy": 1.0,
+    "train_macro_f1": 1.0,
+    "test_accuracy": 1.0,
+    "test_macro_f1": 1.0,
+    "macro_f1_gap": 0.0,
+    "potential_overfitting": false
+  },
+  "global_shap_importance": {
+    "method": "TreeExplainer",
+    "samplesEvaluated": 200,
+    "importance": [
+      {
+        "feature": "nitrogen",
+        "transformedFeature": "numeric__nitrogen",
+        "meanAbsShap": 1.8453867435455322,
+        "rank": 1
+      },
+      {
+        "feature": "phosphorus",
+        "transformedFeature": "numeric__phosphorus",
+        "meanAbsShap": 1.6580678224563599,
+        "rank": 2
+      },
+      {
+        "feature": "potassium",
+        "transformedFeature": "numeric__potassium",
+        "meanAbsShap": 0.2712806761264801,
+        "rank": 3
+      },
+      {
+        "feature": "organicMatter",
+        "transformedFeature": "numeric__organicMatter",
+        "meanAbsShap": 0.09467633068561554,
+        "rank": 4
+      },
+      {
+        "feature": "ec",
+        "transformedFeature": "numeric__ec",
+        "meanAbsShap": 0.04659382998943329,
+        "rank": 5
+      },
+      {
+        "feature": "ph",
+        "transformedFeature": "numeric__ph",
+        "meanAbsShap": 0.026667045429348946,
+        "rank": 6
+      }
+    ]
+  },
+  "split": {
+    "strategy": "stratified grouped 60/20/20 train/validation/test",
+    "group_column": "Sample_ID",
+    "seed": 42,
+    "model_selection_train_rows": 693,
+    "validation_rows": 232,
+    "test_rows": 231,
+    "model_selection_train_groups": 693,
+    "validation_groups": 232,
+    "test_groups": 231,
+    "final_fit_rows": 693,
+    "final_fit_groups": 925
+  },
+  "model_selection": {
+    "criterion": "validation macro-F1, then balanced accuracy, then accuracy",
+    "validation_candidates": [
+      {
+        "model_name": "XGBClassifier",
+        "metrics": {
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "macro_precision": 1.0,
+          "macro_recall": 1.0,
+          "macro_f1": 1.0,
+          "weighted_f1": 1.0,
+          "roc_auc_ovr_macro": 1.0,
+          "per_class": {
+            "Multiple_Nutrient_Deficiencies": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 76.0
+            },
+            "Nitrogen_Deficiency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 12.0
+            },
+            "No_Detected_Deficiency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 85.0
+            },
+            "Phosphorus_Deficiency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 39.0
+            },
+            "Potassium_Deficiency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 20.0
+            },
+            "accuracy": 1.0,
+            "macro avg": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 232.0
+            },
+            "weighted avg": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 232.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              76,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              12,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              85,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              39,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              20
+            ]
+          ]
+        },
+        "cv_summary": {
+          "cv_folds": 4,
+          "cv_macro_f1_mean": 0.9990712306194293,
+          "cv_macro_f1_std": 0.0016086757556628398,
+          "cv_accuracy_mean": 0.998917748917749
+        }
+      },
+      {
+        "model_name": "XGBClassifier (tuned depth=5)",
+        "metrics": {
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "macro_precision": 1.0,
+          "macro_recall": 1.0,
+          "macro_f1": 1.0,
+          "weighted_f1": 1.0,
+          "roc_auc_ovr_macro": 1.0,
+          "per_class": {
+            "Multiple_Nutrient_Deficiencies": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 76.0
+            },
+            "Nitrogen_Deficiency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 12.0
+            },
+            "No_Detected_Deficiency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 85.0
+            },
+            "Phosphorus_Deficiency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 39.0
+            },
+            "Potassium_Deficiency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 20.0
+            },
+            "accuracy": 1.0,
+            "macro avg": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 232.0
+            },
+            "weighted avg": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 232.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              76,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              12,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              85,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              39,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              20
+            ]
+          ]
+        },
+        "cv_summary": {
+          "cv_folds": 4,
+          "cv_macro_f1_mean": 0.9990712306194293,
+          "cv_macro_f1_std": 0.0016086757556628398,
+          "cv_accuracy_mean": 0.998917748917749
+        }
+      },
+      {
+        "model_name": "LGBMClassifier",
+        "metrics": {
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "macro_precision": 1.0,
+          "macro_recall": 1.0,
+          "macro_f1": 1.0,
+          "weighted_f1": 1.0,
+          "roc_auc_ovr_macro": 1.0,
+          "per_class": {
+            "Multiple_Nutrient_Deficiencies": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 76.0
+            },
+            "Nitrogen_Deficiency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 12.0
+            },
+            "No_Detected_Deficiency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 85.0
+            },
+            "Phosphorus_Deficiency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 39.0
+            },
+            "Potassium_Deficiency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 20.0
+            },
+            "accuracy": 1.0,
+            "macro avg": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 232.0
+            },
+            "weighted avg": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 232.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              76,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              12,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              85,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              39,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              20
+            ]
+          ]
+        },
+        "cv_summary": {
+          "cv_folds": 4,
+          "cv_macro_f1_mean": 0.9784224964422141,
+          "cv_macro_f1_std": 0.03526106468823731,
+          "cv_accuracy_mean": 0.9924242424242424
+        }
+      },
+      {
+        "model_name": "LGBMClassifier (tuned leaves=15)",
+        "metrics": {
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "macro_precision": 1.0,
+          "macro_recall": 1.0,
+          "macro_f1": 1.0,
+          "weighted_f1": 1.0,
+          "roc_auc_ovr_macro": 1.0,
+          "per_class": {
+            "Multiple_Nutrient_Deficiencies": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 76.0
+            },
+            "Nitrogen_Deficiency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 12.0
+            },
+            "No_Detected_Deficiency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 85.0
+            },
+            "Phosphorus_Deficiency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 39.0
+            },
+            "Potassium_Deficiency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 20.0
+            },
+            "accuracy": 1.0,
+            "macro avg": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 232.0
+            },
+            "weighted avg": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 232.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              76,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              12,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              85,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              39,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              20
+            ]
+          ]
+        },
+        "cv_summary": {
+          "cv_folds": 4,
+          "cv_macro_f1_mean": 0.9784224964422141,
+          "cv_macro_f1_std": 0.03526106468823731,
+          "cv_accuracy_mean": 0.9924242424242424
+        }
+      },
+      {
+        "model_name": "HistGradientBoostingClassifier",
+        "metrics": {
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "macro_precision": 1.0,
+          "macro_recall": 1.0,
+          "macro_f1": 1.0,
+          "weighted_f1": 1.0,
+          "roc_auc_ovr_macro": 1.0,
+          "per_class": {
+            "Multiple_Nutrient_Deficiencies": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 76.0
+            },
+            "Nitrogen_Deficiency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 12.0
+            },
+            "No_Detected_Deficiency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 85.0
+            },
+            "Phosphorus_Deficiency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 39.0
+            },
+            "Potassium_Deficiency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 20.0
+            },
+            "accuracy": 1.0,
+            "macro avg": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 232.0
+            },
+            "weighted avg": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 232.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              76,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              12,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              85,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              39,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              20
+            ]
+          ]
+        },
+        "cv_summary": {
+          "cv_folds": 4,
+          "cv_macro_f1_mean": 0.9990712306194293,
+          "cv_macro_f1_std": 0.0016086757556628398,
+          "cv_accuracy_mean": 0.998917748917749
+        }
+      },
+      {
+        "model_name": "RandomForestClassifier",
+        "metrics": {
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "macro_precision": 1.0,
+          "macro_recall": 1.0,
+          "macro_f1": 1.0,
+          "weighted_f1": 1.0,
+          "roc_auc_ovr_macro": 1.0,
+          "per_class": {
+            "Multiple_Nutrient_Deficiencies": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 76.0
+            },
+            "Nitrogen_Deficiency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 12.0
+            },
+            "No_Detected_Deficiency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 85.0
+            },
+            "Phosphorus_Deficiency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 39.0
+            },
+            "Potassium_Deficiency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 20.0
+            },
+            "accuracy": 1.0,
+            "macro avg": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 232.0
+            },
+            "weighted avg": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 232.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              76,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              12,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              85,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              39,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              20
+            ]
+          ]
+        },
+        "cv_summary": {
+          "cv_folds": 4,
+          "cv_macro_f1_mean": 0.9990712306194293,
+          "cv_macro_f1_std": 0.0016086757556628398,
+          "cv_accuracy_mean": 0.998917748917749
+        }
+      },
+      {
+        "model_name": "HistGradientBoostingClassifier (tuned lr=0.05)",
+        "metrics": {
+          "accuracy": 1.0,
+          "balanced_accuracy": 1.0,
+          "macro_precision": 1.0,
+          "macro_recall": 1.0,
+          "macro_f1": 1.0,
+          "weighted_f1": 1.0,
+          "roc_auc_ovr_macro": 1.0,
+          "per_class": {
+            "Multiple_Nutrient_Deficiencies": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 76.0
+            },
+            "Nitrogen_Deficiency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 12.0
+            },
+            "No_Detected_Deficiency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 85.0
+            },
+            "Phosphorus_Deficiency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 39.0
+            },
+            "Potassium_Deficiency": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 20.0
+            },
+            "accuracy": 1.0,
+            "macro avg": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 232.0
+            },
+            "weighted avg": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1-score": 1.0,
+              "support": 232.0
+            }
+          },
+          "confusion_matrix": [
+            [
+              76,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              12,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              85,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              39,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              20
+            ]
+          ]
+        },
+        "cv_summary": {
+          "cv_folds": 4,
+          "cv_macro_f1_mean": 0.9990712306194293,
+          "cv_macro_f1_std": 0.0016086757556628398,
+          "cv_accuracy_mean": 0.998917748917749
+        }
+      }
+    ]
+  },
+  "metrics": {
+    "accuracy": 1.0,
+    "balanced_accuracy": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "weighted_f1": 1.0,
+    "roc_auc_ovr_macro": 1.0,
+    "per_class": {
+      "Multiple_Nutrient_Deficiencies": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 76.0
+      },
+      "Nitrogen_Deficiency": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 11.0
+      },
+      "No_Detected_Deficiency": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 85.0
+      },
+      "Phosphorus_Deficiency": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 39.0
+      },
+      "Potassium_Deficiency": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 20.0
+      },
+      "accuracy": 1.0,
+      "macro avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 231.0
+      },
+      "weighted avg": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 231.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        76,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        11,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        85,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        39,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        20
+      ]
+    ]
+  },
+  "hybrid_compatible": false
+}

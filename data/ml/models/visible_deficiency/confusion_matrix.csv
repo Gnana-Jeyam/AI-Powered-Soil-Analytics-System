@@ -1,0 +1,5 @@
+actual/predicted,Healthy_Leaf,Nitrogen_Deficiency,Phosphorus_Deficiency,Potassium_Deficiency
+Healthy_Leaf,21,0,0,0
+Nitrogen_Deficiency,0,33,0,0
+Phosphorus_Deficiency,0,0,10,1
+Potassium_Deficiency,0,0,0,21

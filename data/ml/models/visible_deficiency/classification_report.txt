@@ -1,0 +1,11 @@
+                       precision    recall  f1-score   support
+
+         Healthy_Leaf       1.00      1.00      1.00        21
+  Nitrogen_Deficiency       1.00      1.00      1.00        33
+Phosphorus_Deficiency       1.00      0.91      0.95        11
+ Potassium_Deficiency       0.95      1.00      0.98        21
+
+             accuracy                           0.99        86
+            macro avg       0.99      0.98      0.98        86
+         weighted avg       0.99      0.99      0.99        86
+

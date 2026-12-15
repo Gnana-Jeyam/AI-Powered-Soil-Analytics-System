@@ -1,0 +1,6 @@
+actual/predicted,Multiple_Nutrient_Deficiencies,Nitrogen_Deficiency,No_Detected_Deficiency,Phosphorus_Deficiency,Potassium_Deficiency
+Multiple_Nutrient_Deficiencies,76,0,0,0,0
+Nitrogen_Deficiency,0,11,0,0,0
+No_Detected_Deficiency,0,0,85,0,0
+Phosphorus_Deficiency,0,0,0,39,0
+Potassium_Deficiency,0,0,0,0,20

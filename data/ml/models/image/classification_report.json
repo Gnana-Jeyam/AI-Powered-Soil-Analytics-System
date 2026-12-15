@@ -1,0 +1,57 @@
+{
+  "alluvial_soil": {
+    "precision": 0.4,
+    "recall": 0.5,
+    "f1-score": 0.4444444444444444,
+    "support": 4.0
+  },
+  "arid_soil": {
+    "precision": 0.9230769230769231,
+    "recall": 0.8888888888888888,
+    "f1-score": 0.9056603773584906,
+    "support": 27.0
+  },
+  "black_soil": {
+    "precision": 0.9565217391304348,
+    "recall": 1.0,
+    "f1-score": 0.9777777777777777,
+    "support": 22.0
+  },
+  "laterite_soil": {
+    "precision": 1.0,
+    "recall": 0.95,
+    "f1-score": 0.9743589743589743,
+    "support": 20.0
+  },
+  "mountain_soil": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 18.0
+  },
+  "red_soil": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 10.0
+  },
+  "yellow_soil": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 6.0
+  },
+  "accuracy": 0.9439252336448598,
+  "macro avg": {
+    "precision": 0.8970855231724798,
+    "recall": 0.9055555555555556,
+    "f1-score": 0.9003202248485268,
+    "support": 107.0
+  },
+  "weighted avg": {
+    "precision": 0.949220141906042,
+    "recall": 0.9439252336448598,
+    "f1-score": 0.9460644725677348,
+    "support": 107.0
+  }
+}

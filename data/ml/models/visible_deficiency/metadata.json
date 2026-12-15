@@ -1,0 +1,243 @@
+{
+  "task": "classification",
+  "architecture": "efficientnet_b0",
+  "target": "visible_deficiency",
+  "classes": [
+    "Healthy_Leaf",
+    "Nitrogen_Deficiency",
+    "Phosphorus_Deficiency",
+    "Potassium_Deficiency"
+  ],
+  "class_to_idx": {
+    "Healthy_Leaf": 0,
+    "Nitrogen_Deficiency": 1,
+    "Phosphorus_Deficiency": 2,
+    "Potassium_Deficiency": 3
+  },
+  "model_version": "visible-deficiency-efficientnet-b0-v1",
+  "dataset_version": "sha256:8c4e7af23f1c3b33e28555accaae979e857b92a0bd04ac93a2d5ada2635423e0",
+  "training_scope": "MIT Lettuce Nutrient Deficiency leaf crops (foliar visual symptoms only; not soil laboratory NPK concentration)",
+  "dataset_sources": [
+    {
+      "source_id": "lettuce-npk-deficiency",
+      "source_name": "Nutrient Deficiency in Lettuce (Ayberk Gezer, MIT)",
+      "source_url": "https://www.kaggle.com/datasets/ayberkgezer/nutrient-deficiency-in-lettuce",
+      "license": "MIT",
+      "attribution": "Ayberk Gezer, Nutrient Deficiency in Lettuce, Kaggle (MIT License)."
+    }
+  ],
+  "label_provenance": "source dataset folders; see dataset_sources",
+  "input_size": [
+    224,
+    224
+  ],
+  "normalization": {
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "pretrained_imagenet": true,
+  "unfreeze_strategy": "partial",
+  "loss": "inverse-weighted cross entropy (label_smoothing=0.05)",
+  "class_weights": {
+    "Healthy_Leaf": 1.0526316165924072,
+    "Nitrogen_Deficiency": 0.6369426846504211,
+    "Phosphorus_Deficiency": 2.0,
+    "Potassium_Deficiency": 1.0204081535339355
+  },
+  "temperature": 0.725,
+  "probabilities_calibrated": true,
+  "uncertainty_threshold": 0.45,
+  "split": {
+    "strategy": "curated SHA-256 deduplication and perceptual source-group train/validation/test manifest",
+    "grouping_key": "source_group",
+    "curation_split_is_deterministic": true
+  },
+  "class_counts": {
+    "train": {
+      "Healthy_Leaf": 285,
+      "Nitrogen_Deficiency": 471,
+      "Phosphorus_Deficiency": 150,
+      "Potassium_Deficiency": 294
+    },
+    "validation": {
+      "Healthy_Leaf": 20,
+      "Nitrogen_Deficiency": 34,
+      "Phosphorus_Deficiency": 11,
+      "Potassium_Deficiency": 21
+    },
+    "test": {
+      "Healthy_Leaf": 21,
+      "Nitrogen_Deficiency": 33,
+      "Phosphorus_Deficiency": 11,
+      "Potassium_Deficiency": 21
+    }
+  },
+  "original_class_counts": {
+    "train": {
+      "Healthy_Leaf": 95,
+      "Nitrogen_Deficiency": 157,
+      "Phosphorus_Deficiency": 50,
+      "Potassium_Deficiency": 98
+    },
+    "validation": {
+      "Healthy_Leaf": 20,
+      "Nitrogen_Deficiency": 34,
+      "Phosphorus_Deficiency": 11,
+      "Potassium_Deficiency": 21
+    },
+    "test": {
+      "Healthy_Leaf": 21,
+      "Nitrogen_Deficiency": 33,
+      "Phosphorus_Deficiency": 11,
+      "Potassium_Deficiency": 21
+    }
+  },
+  "training": {
+    "epochs_configured": 12,
+    "epochs_completed": 12,
+    "best_epoch": 10,
+    "selection_metric": "macro_f1",
+    "early_stopping_patience": 5,
+    "early_stopping_min_delta": 0.0005,
+    "scheduler": "ReduceLROnPlateau(factor=0.5, patience=2, min_lr=1e-6)",
+    "weighted_sampler": true,
+    "seed": 42,
+    "batch_size": 16,
+    "image_size": [
+      224,
+      224
+    ],
+    "augmentation": "curated training-only flip/rotation plus training-only flip, affine, and color jitter",
+    "checkpoint_file": "best_checkpoint.pth",
+    "resume_checkpoint_file": "last_checkpoint.pth",
+    "device": "cpu",
+    "cpu_threads": 8
+  },
+  "metrics": {
+    "accuracy": 0.9883720930232558,
+    "balanced_accuracy": 0.9772727272727273,
+    "macro_precision": 0.9886363636363636,
+    "macro_recall": 0.9772727272727273,
+    "macro_f1": 0.982281284606866,
+    "weighted_f1": 0.988230446315898,
+    "roc_auc_ovr_macro": 0.9998168498168498,
+    "per_image_inference_ms": 50.50470348891564,
+    "model_size_bytes": 16325267,
+    "test_support_uncertain_classes": [
+      "Phosphorus_Deficiency"
+    ],
+    "per_class": {
+      "Healthy_Leaf": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 21.0
+      },
+      "Nitrogen_Deficiency": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 33.0
+      },
+      "Phosphorus_Deficiency": {
+        "precision": 1.0,
+        "recall": 0.9090909090909091,
+        "f1-score": 0.9523809523809523,
+        "support": 11.0
+      },
+      "Potassium_Deficiency": {
+        "precision": 0.9545454545454546,
+        "recall": 1.0,
+        "f1-score": 0.9767441860465116,
+        "support": 21.0
+      },
+      "accuracy": 0.9883720930232558,
+      "macro avg": {
+        "precision": 0.9886363636363636,
+        "recall": 0.9772727272727273,
+        "f1-score": 0.982281284606866,
+        "support": 86.0
+      },
+      "weighted avg": {
+        "precision": 0.9889006342494715,
+        "recall": 0.9883720930232558,
+        "f1-score": 0.988230446315898,
+        "support": 86.0
+      }
+    },
+    "classification_report": {
+      "Healthy_Leaf": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 21.0
+      },
+      "Nitrogen_Deficiency": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 33.0
+      },
+      "Phosphorus_Deficiency": {
+        "precision": 1.0,
+        "recall": 0.9090909090909091,
+        "f1-score": 0.9523809523809523,
+        "support": 11.0
+      },
+      "Potassium_Deficiency": {
+        "precision": 0.9545454545454546,
+        "recall": 1.0,
+        "f1-score": 0.9767441860465116,
+        "support": 21.0
+      },
+      "accuracy": 0.9883720930232558,
+      "macro avg": {
+        "precision": 0.9886363636363636,
+        "recall": 0.9772727272727273,
+        "f1-score": 0.982281284606866,
+        "support": 86.0
+      },
+      "weighted avg": {
+        "precision": 0.9889006342494715,
+        "recall": 0.9883720930232558,
+        "f1-score": 0.988230446315898,
+        "support": 86.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        21,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        33,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        10,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        21
+      ]
+    ]
+  },
+  "hybrid_compatible": false
+}

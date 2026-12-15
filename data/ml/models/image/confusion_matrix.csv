@@ -1,0 +1,8 @@
+actual/predicted,alluvial_soil,arid_soil,black_soil,laterite_soil,mountain_soil,red_soil,yellow_soil
+alluvial_soil,2,1,1,0,0,0,0
+arid_soil,3,24,0,0,0,0,0
+black_soil,0,0,22,0,0,0,0
+laterite_soil,0,1,0,19,0,0,0
+mountain_soil,0,0,0,0,18,0,0
+red_soil,0,0,0,0,0,10,0
+yellow_soil,0,0,0,0,0,0,6

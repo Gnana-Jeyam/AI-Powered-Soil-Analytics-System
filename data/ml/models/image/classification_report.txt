@@ -1,0 +1,14 @@
+               precision    recall  f1-score   support
+
+alluvial_soil       0.40      0.50      0.44         4
+    arid_soil       0.92      0.89      0.91        27
+   black_soil       0.96      1.00      0.98        22
+laterite_soil       1.00      0.95      0.97        20
+mountain_soil       1.00      1.00      1.00        18
+     red_soil       1.00      1.00      1.00        10
+  yellow_soil       1.00      1.00      1.00         6
+
+     accuracy                           0.94       107
+    macro avg       0.90      0.91      0.90       107
+ weighted avg       0.95      0.94      0.95       107
+

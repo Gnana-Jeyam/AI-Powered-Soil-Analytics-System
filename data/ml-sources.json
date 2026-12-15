@@ -1,0 +1,155 @@
+[
+  {
+    "id": "nashik-soil-sample-analysis",
+    "name": "Crop Prediction Dataset based on Nashik region",
+    "url": "https://www.kaggle.com/datasets/daminijadhav2003/crop-predication-dataset-based-on-nashik-region",
+    "license": "CC0: Public Domain",
+    "attribution": "Damini Jadhav, Crop Prediction Dataset, Kaggle. https://www.kaggle.com/datasets/daminijadhav2003/crop-predication-dataset-based-on-nashik-region",
+    "downloaded": true,
+    "sourceFile": "data/nashik-soil-samples/Crop_Predication_dataset.xlsx",
+    "convertedFile": "data/nashik-soil-samples/nashik_soil_samples.csv",
+    "permitsTraining": true,
+    "redistributable": true,
+    "scope": "1,239 reported Nashik soil analyses with pH, EC, CaCO3, OC, N, P, and K values and crop labels. The source describes samples as measured but does not document sample IDs, units, laboratory methods, or sampling depth.",
+    "assessment": {
+      "records": 1239,
+      "columns": 8,
+      "cropLabels": 15,
+      "cropLabelsClaimedByDatasetPage": 14,
+      "duplicateGroups": 28,
+      "duplicateExtraRows": 80,
+      "pHAbove14Rows": 4,
+      "note": "The target is crop label, not observed nutrient deficiency. The dataset page says 14 crops, while the file contains 15 crop labels. The CSV preserves source values unchanged, including four rows with pH=598. It is not suitable for deficiency-classifier training without source clarification and quality review."
+    }
+  },
+  {
+    "id": "baw-austria-soil-properties",
+    "name": "Dataset of soil physical, chemical, and hydraulic properties from Austria (1992–2024)",
+    "doi": "10.5281/zenodo.17801707",
+    "url": "https://zenodo.org/records/17801707",
+    "downloadUrl": "https://zenodo.org/api/records/17801707/files/baw_soildata.zip/content",
+    "license": "CC BY 4.0",
+    "attribution": "Darmann, F., Weninger, T., Kumpan, M., & Strauss, P. Dataset of soil physical, chemical, and hydraulic properties from Austria (1992–2024). Zenodo. https://doi.org/10.5281/zenodo.17801707",
+    "sizeBytes": 1611806,
+    "md5": "76753586c2d3391b95a79e0c18064c17",
+    "permitsTraining": true,
+    "redistributable": true,
+    "scope": "Measured soil physical, chemical, and hydraulic properties; not a nutrient-deficiency or degradation-risk labeled dataset.",
+    "assessment": {
+      "profiles": 2203,
+      "chemicalRows": 5788,
+      "totalNitrogenObservedRows": 412,
+      "totalNitrogenObservedProfiles": 128,
+      "note": "The sparse total-nitrogen measurements are continuous lab values, not deficiency labels; do not convert them to classes using demo thresholds."
+    }
+  },
+  {
+    "id": "kediri-sugarcane-soil-lab",
+    "name": "Kediri UAV and soil nutrient dataset",
+    "doi": "10.5281/zenodo.23964224",
+    "url": "https://zenodo.org/records/23964224",
+    "downloadUrl": "https://zenodo.org/records/23964224/files/Kediri-UAV-SoilNutrient_v1.0.zip?download=1",
+    "license": "CC BY 4.0",
+    "attribution": "Achmad Alfin, Nanik Suciati, and Wijayanti Nurul Khotimah, Kediri UAV and soil nutrient dataset, Zenodo record 23964224.",
+    "approximateSize": "1.8 GB",
+    "downloaded": false,
+    "permitsTraining": true,
+    "redistributable": true,
+    "scope": "69 composite 0-20 cm topsoil samples with measured continuous N, P, K, and organic-carbon values plus field-scale UAV and terrain data; not deficiency labels or close-up soil-sample images.",
+    "assessment": {
+      "decision": "Not downloaded: the archive is about 1.8 GB and its 69 lab samples do not supply supervised deficiency classes."
+    }
+  },
+  {
+    "id": "lucas-2018-topsoil",
+    "name": "LUCAS 2018 TOPSOIL",
+    "url": "https://esdac.jrc.ec.europa.eu/content/lucas-2018-topsoil-data",
+    "license": "European Commission JRC data access terms; request required",
+    "attribution": "European Commission, Joint Research Centre (JRC), LUCAS 2018 TOPSOIL.",
+    "downloaded": false,
+    "permitsTraining": false,
+    "redistributable": false,
+    "scope": "Reported 18,984 samples with measured soil properties including pH, organic carbon, CaCO3, N, P, K, and electrical conductivity; access and reuse are subject to the source terms and request process.",
+    "assessment": {
+      "decision": "Not downloaded: access request and source terms must be reviewed before training or redistribution."
+    }
+  },
+  {
+    "id": "local-soil-crop-dataset",
+    "name": "Local Multi-Crop Soil & Climate CSV (data/csv/soil-crop-dataset.csv)",
+    "downloaded": true,
+    "sourceFile": "data/csv/soil-crop-dataset.csv",
+    "permitsTraining": true,
+    "redistributable": false,
+    "scope": "130,050 rows with columns N, P, K, temperature, humidity, ph, EC, crop (26 crop labels).",
+    "assessment": {
+      "records": 130050,
+      "columns": 8,
+      "targetColumn": "crop",
+      "uniqueTargets": 26,
+      "duplicateRows": 1,
+      "decision": "Rejected for nutrient deficiency training: target is crop label, not verified soil nutrient deficiency."
+    }
+  },
+  {
+    "id": "local-soil-nutrient-analysis",
+    "name": "India Soil Health Card Village Aggregate Summary (data/csv/soil-nutrient-analysis.csv)",
+    "downloaded": true,
+    "sourceFile": "data/csv/soil-nutrient-analysis.csv",
+    "permitsTraining": false,
+    "redistributable": false,
+    "scope": "1.07 GB village-level Soil Health Card summary counts (year, state, district, block, village, nutrient_type, nutrient_name, nutrient_level, value) for 2024-25.",
+    "assessment": {
+      "decision": "Rejected for sample-level ML training: 'value' records village sample counts falling in each rating bucket, not individual laboratory sample measurements."
+    }
+  },
+  {
+    "id": "mendeley-pune-shc-crop-advice",
+    "name": "Soil Nutrient Dataset for Crop Advice, Pune (Mendeley 6n3jjhncbp)",
+    "url": "https://data.mendeley.com/datasets/6n3jjhncbp",
+    "license": "CC BY 4.0",
+    "downloaded": false,
+    "scope": "Pune district Soil Health Cards (2016-2018) with only categorical string ratings (Very Low/Low/Medium/High/Very High) paired with crop names.",
+    "assessment": {
+      "decision": "Not used for supervised deficiency training: contains no continuous quantitative N, P, K, or pH laboratory measurements."
+    }
+  },
+  {
+    "id": "punjab-amritsar-shc-xml",
+    "name": "Amritsar Soil Health Card XML Dump (deepanshu-yadav/soil_data_analysis)",
+    "url": "https://github.com/deepanshu-yadav/soil_data_analysis",
+    "downloaded": false,
+    "scope": "1,415 Government of India Soil Health Card XML files from Amritsar, Punjab.",
+    "assessment": {
+      "records": 1415,
+      "availableNitrogenNonMissing": 0,
+      "availableBoronNonMissing": 0,
+      "decision": "Not used for NPK deficiency classifier training: Available Nitrogen (N) is missing ('--') in 1,415/1,415 records, and parameter ratings are deterministic 1D SHC cutoffs."
+    }
+  },
+  {
+    "id": "mendeley-agrinet-bareilly-shc",
+    "name": "AgriNet Soil Fertility Dataset (Mendeley c7tr9j78td.1)",
+    "doi": "10.17632/c7tr9j78td.1",
+    "url": "https://data.mendeley.com/datasets/c7tr9j78td/1",
+    "license": "CC BY 4.0",
+    "downloaded": false,
+    "scope": "257 lab-tested Bareilly SHC samples with continuous pH, EC, OC, N, P, K, S, Zn, B, Fe, Mn, Cu and STCR rice fertilizer/yield measurements.",
+    "assessment": {
+      "records": 257,
+      "decision": "Not used for deficiency classification: contains continuous lab measurements and fertilizer targets without verified NPK deficiency category labels."
+    }
+  },
+  {
+    "id": "kaggle-soil-fertility-jaiswal",
+    "name": "Soil Quality & Fertility Dataset (NouraAlgohary / Rahul Jaiswal)",
+    "url": "https://github.com/NouraAlgohary/Soil-Quality-Fertility-Prediction",
+    "downloaded": false,
+    "scope": "1,288 soil records (N, P, K, pH, EC, OC, S, Zn, Fe, Cu, Mn, B) with overall fertility tier Output {0, 1, 2}.",
+    "assessment": {
+      "records": 1288,
+      "duplicateRows": 408,
+      "decision": "Rejected for nutrient deficiency classification: target is an oversampled overall fertility tier (0/1/2), not specific N/P/K nutrient deficiency labels."
+    }
+  }
+]

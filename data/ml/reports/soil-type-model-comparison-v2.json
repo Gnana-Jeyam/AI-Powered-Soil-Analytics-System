@@ -1,0 +1,1222 @@
+{
+  "task": "soil_type",
+  "dataset_manifest_sha256": "692b0e389e41f8f5566bc97de5872e535522935affc4f1bc992bdb6ccac837b9",
+  "device": "cpu",
+  "model_selection_basis": "Validation macro-F1, then validation balanced accuracy, then inference latency and model size. The test set is not used to select.",
+  "test_set_use": "Final held-out reporting only; not used for model selection.",
+  "selected_by_validation": "image",
+  "models": [
+    {
+      "name": "image",
+      "architecture": "resnet50",
+      "model_version": "resnet50-v1",
+      "training_scope": "seven-class soil image dataset (CC BY-NC 4.0), OpenCV preprocessing at 224px",
+      "model_size_bytes": 94385331,
+      "validation": {
+        "image_count": 107,
+        "accuracy": 0.6822429906542056,
+        "balanced_accuracy": 0.6522366522366523,
+        "macro_precision": 0.6376569858712715,
+        "macro_recall": 0.6522366522366523,
+        "macro_f1": 0.6386758271807492,
+        "weighted_f1": 0.679636863370466,
+        "roc_auc_ovr_macro": 0.9293030363212427,
+        "per_image_inference_ms": 53.35647943995406,
+        "class_support": {
+          "alluvial_soil": 4,
+          "arid_soil": 27,
+          "black_soil": 22,
+          "laterite_soil": 20,
+          "mountain_soil": 18,
+          "red_soil": 10,
+          "yellow_soil": 6
+        },
+        "uncertain_classes_below_20_test_samples": [
+          "alluvial_soil",
+          "mountain_soil",
+          "red_soil",
+          "yellow_soil"
+        ],
+        "classification_report": {
+          "alluvial_soil": {
+            "precision": 0.16666666666666666,
+            "recall": 0.25,
+            "f1-score": 0.2,
+            "support": 4.0
+          },
+          "arid_soil": {
+            "precision": 0.6923076923076923,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.6792452830188679,
+            "support": 27.0
+          },
+          "black_soil": {
+            "precision": 0.8076923076923077,
+            "recall": 0.9545454545454546,
+            "f1-score": 0.875,
+            "support": 22.0
+          },
+          "laterite_soil": {
+            "precision": 0.5625,
+            "recall": 0.45,
+            "f1-score": 0.5,
+            "support": 20.0
+          },
+          "mountain_soil": {
+            "precision": 0.7857142857142857,
+            "recall": 0.6111111111111112,
+            "f1-score": 0.6875,
+            "support": 18.0
+          },
+          "red_soil": {
+            "precision": 0.6153846153846154,
+            "recall": 0.8,
+            "f1-score": 0.6956521739130435,
+            "support": 10.0
+          },
+          "yellow_soil": {
+            "precision": 0.8333333333333334,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.8333333333333334,
+            "support": 6.0
+          },
+          "accuracy": 0.6822429906542056,
+          "macro avg": {
+            "precision": 0.6376569858712715,
+            "recall": 0.6522366522366523,
+            "f1-score": 0.6386758271807492,
+            "support": 107.0
+          },
+          "weighted avg": {
+            "precision": 0.6885505460271817,
+            "recall": 0.6822429906542056,
+            "f1-score": 0.679636863370466,
+            "support": 107.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            1,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            18,
+            1,
+            3,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            21,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            3,
+            3,
+            0,
+            9,
+            0,
+            4,
+            1
+          ],
+          [
+            0,
+            2,
+            4,
+            1,
+            11,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            5
+          ]
+        ]
+      },
+      "test": {
+        "image_count": 107,
+        "accuracy": 0.7383177570093458,
+        "balanced_accuracy": 0.6711399711399711,
+        "macro_precision": 0.6686202686202687,
+        "macro_recall": 0.6711399711399711,
+        "macro_f1": 0.6609135392594039,
+        "weighted_f1": 0.7398909337915732,
+        "roc_auc_ovr_macro": 0.9239250764486477,
+        "per_image_inference_ms": 53.058012151463984,
+        "class_support": {
+          "alluvial_soil": 4,
+          "arid_soil": 27,
+          "black_soil": 22,
+          "laterite_soil": 20,
+          "mountain_soil": 18,
+          "red_soil": 10,
+          "yellow_soil": 6
+        },
+        "uncertain_classes_below_20_test_samples": [
+          "alluvial_soil",
+          "mountain_soil",
+          "red_soil",
+          "yellow_soil"
+        ],
+        "classification_report": {
+          "alluvial_soil": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 4.0
+          },
+          "arid_soil": {
+            "precision": 0.7,
+            "recall": 0.7777777777777778,
+            "f1-score": 0.7368421052631579,
+            "support": 27.0
+          },
+          "black_soil": {
+            "precision": 1.0,
+            "recall": 0.9090909090909091,
+            "f1-score": 0.9523809523809523,
+            "support": 22.0
+          },
+          "laterite_soil": {
+            "precision": 0.7692307692307693,
+            "recall": 0.5,
+            "f1-score": 0.6060606060606061,
+            "support": 20.0
+          },
+          "mountain_soil": {
+            "precision": 0.7777777777777778,
+            "recall": 0.7777777777777778,
+            "f1-score": 0.7777777777777778,
+            "support": 18.0
+          },
+          "red_soil": {
+            "precision": 0.6,
+            "recall": 0.9,
+            "f1-score": 0.72,
+            "support": 10.0
+          },
+          "yellow_soil": {
+            "precision": 0.8333333333333334,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.8333333333333334,
+            "support": 6.0
+          },
+          "accuracy": 0.7383177570093458,
+          "macro avg": {
+            "precision": 0.6686202686202687,
+            "recall": 0.6711399711399711,
+            "f1-score": 0.6609135392594039,
+            "support": 107.0
+          },
+          "weighted avg": {
+            "precision": 0.7596693026599569,
+            "recall": 0.7383177570093458,
+            "f1-score": 0.7398909337915732,
+            "support": 107.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            2,
+            21,
+            0,
+            1,
+            2,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            20,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            4,
+            0,
+            10,
+            0,
+            5,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            0,
+            14,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            9,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "name": "soil-type-resnet50-grouped-v3-candidate",
+      "architecture": "resnet50",
+      "model_version": "resnet50-candidate-v1",
+      "training_scope": "seven-class soil image dataset (CC BY-NC 4.0)",
+      "model_size_bytes": 94385331,
+      "validation": {
+        "image_count": 107,
+        "accuracy": 0.6728971962616822,
+        "balanced_accuracy": 0.6450937950937952,
+        "macro_precision": 0.6244152046783625,
+        "macro_recall": 0.6450937950937952,
+        "macro_f1": 0.6267956024020097,
+        "weighted_f1": 0.6754263234769661,
+        "roc_auc_ovr_macro": 0.9259987052037079,
+        "per_image_inference_ms": 52.98569626131347,
+        "class_support": {
+          "alluvial_soil": 4,
+          "arid_soil": 27,
+          "black_soil": 22,
+          "laterite_soil": 20,
+          "mountain_soil": 18,
+          "red_soil": 10,
+          "yellow_soil": 6
+        },
+        "uncertain_classes_below_20_test_samples": [
+          "alluvial_soil",
+          "mountain_soil",
+          "red_soil",
+          "yellow_soil"
+        ],
+        "classification_report": {
+          "alluvial_soil": {
+            "precision": 0.16666666666666666,
+            "recall": 0.25,
+            "f1-score": 0.2,
+            "support": 4.0
+          },
+          "arid_soil": {
+            "precision": 0.7894736842105263,
+            "recall": 0.5555555555555556,
+            "f1-score": 0.6521739130434783,
+            "support": 27.0
+          },
+          "black_soil": {
+            "precision": 0.875,
+            "recall": 0.9545454545454546,
+            "f1-score": 0.9130434782608695,
+            "support": 22.0
+          },
+          "laterite_soil": {
+            "precision": 0.5555555555555556,
+            "recall": 0.5,
+            "f1-score": 0.5263157894736842,
+            "support": 20.0
+          },
+          "mountain_soil": {
+            "precision": 0.6842105263157895,
+            "recall": 0.7222222222222222,
+            "f1-score": 0.7027027027027027,
+            "support": 18.0
+          },
+          "red_soil": {
+            "precision": 0.4666666666666667,
+            "recall": 0.7,
+            "f1-score": 0.56,
+            "support": 10.0
+          },
+          "yellow_soil": {
+            "precision": 0.8333333333333334,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.8333333333333334,
+            "support": 6.0
+          },
+          "accuracy": 0.6728971962616822,
+          "macro avg": {
+            "precision": 0.6244152046783625,
+            "recall": 0.6450937950937952,
+            "f1-score": 0.6267956024020097,
+            "support": 107.0
+          },
+          "weighted avg": {
+            "precision": 0.6946357326337651,
+            "recall": 0.6728971962616822,
+            "f1-score": 0.6754263234769661,
+            "support": 107.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            1,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            15,
+            0,
+            3,
+            5,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            21,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            10,
+            0,
+            7,
+            1
+          ],
+          [
+            0,
+            1,
+            3,
+            1,
+            13,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            1,
+            7,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            5
+          ]
+        ]
+      },
+      "test": {
+        "image_count": 107,
+        "accuracy": 0.7476635514018691,
+        "balanced_accuracy": 0.6790764790764791,
+        "macro_precision": 0.6613356881214024,
+        "macro_recall": 0.6790764790764791,
+        "macro_f1": 0.659564245278531,
+        "weighted_f1": 0.7426262211308942,
+        "roc_auc_ovr_macro": 0.9223581915528399,
+        "per_image_inference_ms": 50.342187851179986,
+        "class_support": {
+          "alluvial_soil": 4,
+          "arid_soil": 27,
+          "black_soil": 22,
+          "laterite_soil": 20,
+          "mountain_soil": 18,
+          "red_soil": 10,
+          "yellow_soil": 6
+        },
+        "uncertain_classes_below_20_test_samples": [
+          "alluvial_soil",
+          "mountain_soil",
+          "red_soil",
+          "yellow_soil"
+        ],
+        "classification_report": {
+          "alluvial_soil": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 4.0
+          },
+          "arid_soil": {
+            "precision": 0.75,
+            "recall": 0.7777777777777778,
+            "f1-score": 0.7636363636363637,
+            "support": 27.0
+          },
+          "black_soil": {
+            "precision": 1.0,
+            "recall": 0.9090909090909091,
+            "f1-score": 0.9523809523809523,
+            "support": 22.0
+          },
+          "laterite_soil": {
+            "precision": 0.7692307692307693,
+            "recall": 0.5,
+            "f1-score": 0.6060606060606061,
+            "support": 20.0
+          },
+          "mountain_soil": {
+            "precision": 0.7142857142857143,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.7692307692307693,
+            "support": 18.0
+          },
+          "red_soil": {
+            "precision": 0.5625,
+            "recall": 0.9,
+            "f1-score": 0.6923076923076923,
+            "support": 10.0
+          },
+          "yellow_soil": {
+            "precision": 0.8333333333333334,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.8333333333333334,
+            "support": 6.0
+          },
+          "accuracy": 0.7476635514018691,
+          "macro avg": {
+            "precision": 0.6613356881214024,
+            "recall": 0.6790764790764791,
+            "f1-score": 0.659564245278531,
+            "support": 107.0
+          },
+          "weighted avg": {
+            "precision": 0.7581005443154977,
+            "recall": 0.7476635514018691,
+            "f1-score": 0.7426262211308942,
+            "support": 107.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            0,
+            1,
+            2,
+            0,
+            1
+          ],
+          [
+            1,
+            21,
+            0,
+            1,
+            3,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            20,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            4,
+            0,
+            10,
+            0,
+            6,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            0,
+            15,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            9,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "name": "soil-type-efficientnet-b0-grouped-v3-candidate",
+      "architecture": "efficientnet_b0",
+      "model_version": "efficientnet_b0-candidate-v1",
+      "training_scope": "seven-class soil image dataset (CC BY-NC 4.0)",
+      "model_size_bytes": 16340627,
+      "validation": {
+        "image_count": 107,
+        "accuracy": 0.6542056074766355,
+        "balanced_accuracy": 0.6062049062049063,
+        "macro_precision": 0.6011012261502618,
+        "macro_recall": 0.6062049062049063,
+        "macro_f1": 0.5957375568897981,
+        "weighted_f1": 0.6550013203245107,
+        "roc_auc_ovr_macro": 0.9143484797652285,
+        "per_image_inference_ms": 19.072393458075474,
+        "class_support": {
+          "alluvial_soil": 4,
+          "arid_soil": 27,
+          "black_soil": 22,
+          "laterite_soil": 20,
+          "mountain_soil": 18,
+          "red_soil": 10,
+          "yellow_soil": 6
+        },
+        "uncertain_classes_below_20_test_samples": [
+          "alluvial_soil",
+          "mountain_soil",
+          "red_soil",
+          "yellow_soil"
+        ],
+        "classification_report": {
+          "alluvial_soil": {
+            "precision": 0.2,
+            "recall": 0.25,
+            "f1-score": 0.2222222222222222,
+            "support": 4.0
+          },
+          "arid_soil": {
+            "precision": 0.6521739130434783,
+            "recall": 0.5555555555555556,
+            "f1-score": 0.6,
+            "support": 27.0
+          },
+          "black_soil": {
+            "precision": 0.875,
+            "recall": 0.9545454545454546,
+            "f1-score": 0.9130434782608695,
+            "support": 22.0
+          },
+          "laterite_soil": {
+            "precision": 0.5789473684210527,
+            "recall": 0.55,
+            "f1-score": 0.5641025641025641,
+            "support": 20.0
+          },
+          "mountain_soil": {
+            "precision": 0.6,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.631578947368421,
+            "support": 18.0
+          },
+          "red_soil": {
+            "precision": 0.8571428571428571,
+            "recall": 0.6,
+            "f1-score": 0.7058823529411765,
+            "support": 10.0
+          },
+          "yellow_soil": {
+            "precision": 0.4444444444444444,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.5333333333333333,
+            "support": 6.0
+          },
+          "accuracy": 0.6542056074766355,
+          "macro avg": {
+            "precision": 0.6011012261502618,
+            "recall": 0.6062049062049063,
+            "f1-score": 0.5957375568897981,
+            "support": 107.0
+          },
+          "weighted avg": {
+            "precision": 0.66612839494103,
+            "recall": 0.6542056074766355,
+            "f1-score": 0.6550013203245107,
+            "support": 107.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            1,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            15,
+            1,
+            3,
+            5,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            21,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            2,
+            3,
+            0,
+            11,
+            0,
+            1,
+            3
+          ],
+          [
+            0,
+            3,
+            2,
+            1,
+            12,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            1,
+            1,
+            6,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            4
+          ]
+        ]
+      },
+      "test": {
+        "image_count": 107,
+        "accuracy": 0.7476635514018691,
+        "balanced_accuracy": 0.6847763347763347,
+        "macro_precision": 0.6920319432120675,
+        "macro_recall": 0.6847763347763347,
+        "macro_f1": 0.6793842022646535,
+        "weighted_f1": 0.7488334784885001,
+        "roc_auc_ovr_macro": 0.9316090195331964,
+        "per_image_inference_ms": 17.319113085760133,
+        "class_support": {
+          "alluvial_soil": 4,
+          "arid_soil": 27,
+          "black_soil": 22,
+          "laterite_soil": 20,
+          "mountain_soil": 18,
+          "red_soil": 10,
+          "yellow_soil": 6
+        },
+        "uncertain_classes_below_20_test_samples": [
+          "alluvial_soil",
+          "mountain_soil",
+          "red_soil",
+          "yellow_soil"
+        ],
+        "classification_report": {
+          "alluvial_soil": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 4.0
+          },
+          "arid_soil": {
+            "precision": 0.72,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.6923076923076923,
+            "support": 27.0
+          },
+          "black_soil": {
+            "precision": 1.0,
+            "recall": 0.9545454545454546,
+            "f1-score": 0.9767441860465116,
+            "support": 22.0
+          },
+          "laterite_soil": {
+            "precision": 0.7857142857142857,
+            "recall": 0.55,
+            "f1-score": 0.6470588235294118,
+            "support": 20.0
+          },
+          "mountain_soil": {
+            "precision": 0.6956521739130435,
+            "recall": 0.8888888888888888,
+            "f1-score": 0.7804878048780488,
+            "support": 18.0
+          },
+          "red_soil": {
+            "precision": 0.6428571428571429,
+            "recall": 0.9,
+            "f1-score": 0.75,
+            "support": 10.0
+          },
+          "yellow_soil": {
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.9090909090909091,
+            "support": 6.0
+          },
+          "accuracy": 0.7476635514018691,
+          "macro avg": {
+            "precision": 0.6920319432120675,
+            "recall": 0.6847763347763347,
+            "f1-score": 0.6793842022646535,
+            "support": 107.0
+          },
+          "weighted avg": {
+            "precision": 0.7673326754513264,
+            "recall": 0.7476635514018691,
+            "f1-score": 0.7488334784885001,
+            "support": 107.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            2,
+            0,
+            1,
+            1,
+            0,
+            0
+          ],
+          [
+            4,
+            18,
+            0,
+            1,
+            3,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            21,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            3,
+            0,
+            11,
+            1,
+            4,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            0,
+            16,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            9,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "name": "soil-type-efficientnet-b0-v2-candidate",
+      "architecture": "efficientnet_b0",
+      "model_version": "efficientnet_b0-v2",
+      "training_scope": "seven-class soil image dataset (CC BY-NC 4.0)",
+      "model_size_bytes": 16340627,
+      "validation": {
+        "image_count": 107,
+        "accuracy": 0.6728971962616822,
+        "balanced_accuracy": 0.6857142857142857,
+        "macro_precision": 0.6248956459040492,
+        "macro_recall": 0.6857142857142857,
+        "macro_f1": 0.632249523114358,
+        "weighted_f1": 0.6689066790333673,
+        "roc_auc_ovr_macro": 0.909399618468985,
+        "per_image_inference_ms": 17.244337383379168,
+        "class_support": {
+          "alluvial_soil": 4,
+          "arid_soil": 27,
+          "black_soil": 22,
+          "laterite_soil": 20,
+          "mountain_soil": 18,
+          "red_soil": 10,
+          "yellow_soil": 6
+        },
+        "uncertain_classes_below_20_test_samples": [
+          "alluvial_soil",
+          "mountain_soil",
+          "red_soil",
+          "yellow_soil"
+        ],
+        "classification_report": {
+          "alluvial_soil": {
+            "precision": 0.2857142857142857,
+            "recall": 0.5,
+            "f1-score": 0.36363636363636365,
+            "support": 4.0
+          },
+          "arid_soil": {
+            "precision": 0.6818181818181818,
+            "recall": 0.5555555555555556,
+            "f1-score": 0.6122448979591837,
+            "support": 27.0
+          },
+          "black_soil": {
+            "precision": 0.8461538461538461,
+            "recall": 1.0,
+            "f1-score": 0.9166666666666666,
+            "support": 22.0
+          },
+          "laterite_soil": {
+            "precision": 0.7058823529411765,
+            "recall": 0.6,
+            "f1-score": 0.6486486486486487,
+            "support": 20.0
+          },
+          "mountain_soil": {
+            "precision": 0.6153846153846154,
+            "recall": 0.4444444444444444,
+            "f1-score": 0.5161290322580645,
+            "support": 18.0
+          },
+          "red_soil": {
+            "precision": 0.7777777777777778,
+            "recall": 0.7,
+            "f1-score": 0.7368421052631579,
+            "support": 10.0
+          },
+          "yellow_soil": {
+            "precision": 0.46153846153846156,
+            "recall": 1.0,
+            "f1-score": 0.631578947368421,
+            "support": 6.0
+          },
+          "accuracy": 0.6728971962616822,
+          "macro avg": {
+            "precision": 0.6248956459040492,
+            "recall": 0.6857142857142857,
+            "f1-score": 0.632249523114358,
+            "support": 107.0
+          },
+          "weighted avg": {
+            "precision": 0.6907374892531571,
+            "recall": 0.6728971962616822,
+            "f1-score": 0.6689066790333673,
+            "support": 107.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            2,
+            0,
+            0,
+            1,
+            0,
+            0,
+            1
+          ],
+          [
+            2,
+            15,
+            1,
+            3,
+            5,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            22,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            12,
+            0,
+            2,
+            4
+          ],
+          [
+            1,
+            5,
+            3,
+            0,
+            8,
+            0,
+            1
+          ],
+          [
+            0,
+            2,
+            0,
+            1,
+            0,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6
+          ]
+        ]
+      },
+      "test": {
+        "image_count": 107,
+        "accuracy": 0.7570093457943925,
+        "balanced_accuracy": 0.6903318903318904,
+        "macro_precision": 0.6681890331890333,
+        "macro_recall": 0.6903318903318904,
+        "macro_f1": 0.6764032959521682,
+        "weighted_f1": 0.7568039437198316,
+        "roc_auc_ovr_macro": 0.9368856293200143,
+        "per_image_inference_ms": 17.398420560269432,
+        "class_support": {
+          "alluvial_soil": 4,
+          "arid_soil": 27,
+          "black_soil": 22,
+          "laterite_soil": 20,
+          "mountain_soil": 18,
+          "red_soil": 10,
+          "yellow_soil": 6
+        },
+        "uncertain_classes_below_20_test_samples": [
+          "alluvial_soil",
+          "mountain_soil",
+          "red_soil",
+          "yellow_soil"
+        ],
+        "classification_report": {
+          "alluvial_soil": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 4.0
+          },
+          "arid_soil": {
+            "precision": 0.72,
+            "recall": 0.6666666666666666,
+            "f1-score": 0.6923076923076923,
+            "support": 27.0
+          },
+          "black_soil": {
+            "precision": 0.9545454545454546,
+            "recall": 0.9545454545454546,
+            "f1-score": 0.9545454545454546,
+            "support": 22.0
+          },
+          "laterite_soil": {
+            "precision": 0.7777777777777778,
+            "recall": 0.7,
+            "f1-score": 0.7368421052631579,
+            "support": 20.0
+          },
+          "mountain_soil": {
+            "precision": 0.7,
+            "recall": 0.7777777777777778,
+            "f1-score": 0.7368421052631579,
+            "support": 18.0
+          },
+          "red_soil": {
+            "precision": 0.9,
+            "recall": 0.9,
+            "f1-score": 0.9,
+            "support": 10.0
+          },
+          "yellow_soil": {
+            "precision": 0.625,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.7142857142857143,
+            "support": 6.0
+          },
+          "accuracy": 0.7570093457943925,
+          "macro avg": {
+            "precision": 0.6681890331890333,
+            "recall": 0.6903318903318904,
+            "f1-score": 0.6764032959521682,
+            "support": 107.0
+          },
+          "weighted avg": {
+            "precision": 0.7602388369678089,
+            "recall": 0.7570093457943925,
+            "f1-score": 0.7568039437198316,
+            "support": 107.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            1,
+            0,
+            1,
+            1,
+            0,
+            1
+          ],
+          [
+            3,
+            18,
+            0,
+            1,
+            3,
+            1,
+            1
+          ],
+          [
+            0,
+            0,
+            21,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            3,
+            0,
+            14,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            3,
+            0,
+            1,
+            14,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            9,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            5
+          ]
+        ]
+      }
+    }
+  ]
+}

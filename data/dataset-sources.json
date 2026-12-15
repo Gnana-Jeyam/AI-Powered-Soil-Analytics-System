@@ -1,0 +1,35 @@
+[
+  {
+    "id": "insa-soil",
+    "name": "INSA soil image dataset",
+    "url": "https://zenodo.org/records/13322242",
+    "license": "CC BY 4.0",
+    "attribution": "Ikenna Oluigbo, Catherine Pothier, Kajal Eybpoosh, and Stefan Duffner, INSA soil image dataset, https://doi.org/10.5281/zenodo.13322242",
+    "downloadedAt": "2026-11-13",
+    "permitsTraining": true,
+    "redistributable": true
+  },
+  {
+    "id": "soil-types-7class",
+    "name": "Soil Classification Dataset (original images)",
+    "url": "https://www.kaggle.com/datasets/ai4a-lab/comprehensive-soil-classification-datasets",
+    "license": "CC BY-NC 4.0",
+    "attribution": "Farhan Sheth, Priya Mathur, Amit Kumar Gupta, and Sandeep Chaurasia, An advanced artificial intelligence framework integrating ensembled convolutional neural networks and Vision Transformers for precise soil classification with adaptive fuzzy logic-based crop recommendations, https://doi.org/10.1016/j.engappai.2025.111425",
+    "inputDirectory": "soil-images",
+    "permitsTraining": true,
+    "redistributable": false
+  },
+  {
+    "id": "lettuce-npk-deficiency",
+    "name": "Nutrient Deficiency in Lettuce (visible leaf foliar symptoms)",
+    "url": "https://www.kaggle.com/datasets/ayberkgezer/nutrient-deficiency-in-lettuce",
+    "license": "MIT",
+    "attribution": "Ayberk Gezer, Nutrient Deficiency in Lettuce, Kaggle (MIT License).",
+    "downloadedAt": "2026-12-08",
+    "inputDirectory": "lettuce-npk-deficiency",
+    "curatedDirectory": "curated/visible-deficiency-symptoms",
+    "permitsTraining": true,
+    "redistributable": true,
+    "scope": "572 unique unaugmented parent photos yielding leaf crops across Healthy_Leaf, Nitrogen_Deficiency, Phosphorus_Deficiency, Potassium_Deficiency. Predicts visible foliar plant stress symptoms, not direct soil laboratory NPK."
+  }
+]

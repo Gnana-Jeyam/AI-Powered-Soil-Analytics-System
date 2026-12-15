@@ -1,0 +1,39 @@
+{
+  "Healthy_Leaf": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 21.0
+  },
+  "Nitrogen_Deficiency": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 33.0
+  },
+  "Phosphorus_Deficiency": {
+    "precision": 1.0,
+    "recall": 0.9090909090909091,
+    "f1-score": 0.9523809523809523,
+    "support": 11.0
+  },
+  "Potassium_Deficiency": {
+    "precision": 0.9545454545454546,
+    "recall": 1.0,
+    "f1-score": 0.9767441860465116,
+    "support": 21.0
+  },
+  "accuracy": 0.9883720930232558,
+  "macro avg": {
+    "precision": 0.9886363636363636,
+    "recall": 0.9772727272727273,
+    "f1-score": 0.982281284606866,
+    "support": 86.0
+  },
+  "weighted avg": {
+    "precision": 0.9889006342494715,
+    "recall": 0.9883720930232558,
+    "f1-score": 0.988230446315898,
+    "support": 86.0
+  }
+}

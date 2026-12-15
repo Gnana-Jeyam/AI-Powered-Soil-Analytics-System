@@ -1,0 +1,93 @@
+{
+  "auditDate": "2026-12-08",
+  "purpose": "Structured Soil Nutrient Deficiency Dataset Audit & Provenance Decision",
+  "supervisedDeficiencyModelTrained": false,
+  "decision": "No trained gradient-boosted deficiency classifier promoted to production because all audited local and public datasets lack verified, non-synthetic nutrient deficiency category labels paired with sample-level laboratory measurements. Preliminary rule-based NPK screening remains clearly separated from trained ML inference.",
+  "localDatasetsAudited": [
+    {
+      "path": "data/csv/soil-crop-dataset.csv",
+      "rows": 130050,
+      "columns": ["N", "P", "K", "temperature", "humidity", "ph", "EC", "crop"],
+      "duplicateRows": 1,
+      "targetMeaning": "26 crop recommendation labels (Chili, Cucumber, chickpea, ...)",
+      "suitableForDeficiencyML": false,
+      "reason": "Target is crop name, not soil nutrient deficiency."
+    },
+    {
+      "path": "data/csv/soil-nutrient-analysis.csv",
+      "sizeBytes": 1096830000,
+      "columns": ["id", "year", "state_name", "state_code", "district_name", "district_code", "block_name", "block_code", "village_name", "village_code", "nutrient_type", "nutrient_name", "nutrient_level", "value"],
+      "targetMeaning": "Village-level count of SHC samples per nutrient rating bucket",
+      "suitableForDeficiencyML": false,
+      "reason": "Village-level count aggregates, not individual soil sample lab measurements."
+    },
+    {
+      "path": "data/nashik-soil-samples/nashik_soil_samples.csv",
+      "rows": 1239,
+      "columns": ["ph", "EC", "CaCO3", "OC", "N", "P", "K", "label"],
+      "duplicateExtraRows": 80,
+      "pHOutliersAbove14": 4,
+      "targetMeaning": "15 crop labels",
+      "suitableForDeficiencyML": false,
+      "reason": "Target is crop label, not nutrient deficiency."
+    },
+    {
+      "path": "data/soil-crop-download/Crop_recommendationV2.csv",
+      "rows": 2200,
+      "columns": 23,
+      "targetMeaning": "Crop recommendation label",
+      "suitableForDeficiencyML": false,
+      "reason": "Crop recommendation dataset, not nutrient deficiency."
+    },
+    {
+      "path": "data/india-district-data/output/maharashtra_all_parameters_2025-26_talukas.csv",
+      "targetMeaning": "Taluka-level SHC percentages across Maharashtra",
+      "suitableForDeficiencyML": false,
+      "reason": "Taluka aggregates, not sample-level lab measurements."
+    },
+    {
+      "path": "data/ml/raw/baw_soildata/chemical.csv",
+      "chemicalRows": 5788,
+      "totalNitrogenObservedRows": 412,
+      "suitableForDeficiencyML": false,
+      "reason": "Continuous physical/chemical lab properties without deficiency labels."
+    }
+  ],
+  "publicDatasetsAudited": [
+    {
+      "source": "deepanshu-yadav/soil_data_analysis (Punjab(1).tar.gz)",
+      "records": 1415,
+      "missingNitrogenCount": 1415,
+      "missingBoronCount": 1415,
+      "suitableForDeficiencyML": false,
+      "reason": "Official Amritsar Soil Health Card XMLs omit Available Nitrogen (0/1415) and use deterministic 1D parameter threshold ratings rather than multi-nutrient lab deficiency diagnoses."
+    },
+    {
+      "source": "Mendeley Data 6n3jjhncbp (Soil Nutrient Dataset for Crop Advice, Pune)",
+      "license": "CC BY 4.0",
+      "suitableForDeficiencyML": false,
+      "reason": "Contains only categorical strings (Very Low/Low/Medium/High/Very High) and crop names; no quantitative lab values."
+    },
+    {
+      "source": "Mendeley Data doi:10.17632/c7tr9j78td.1 (AgriNet Bareilly SHC)",
+      "license": "CC BY 4.0",
+      "records": 257,
+      "suitableForDeficiencyML": false,
+      "reason": "Continuous soil properties and rice STCR fertilizer/yield data without deficiency category labels."
+    },
+    {
+      "source": "GitHub NouraAlgohary/Soil-Quality-Fertility-Prediction",
+      "records": 1288,
+      "duplicateRows": 408,
+      "suitableForDeficiencyML": false,
+      "reason": "Oversampled dataset predicting overall fertility tier (0/1/2) rather than N/P/K nutrient deficiency classes."
+    },
+    {
+      "source": "Zenodo 15307297 (Machine Learning-Training Data (Rice).csv)",
+      "license": "CC BY 4.0",
+      "records": 2000,
+      "suitableForDeficiencyML": false,
+      "reason": "Undocumented integer Fertility score (0-3) on N, P, K only without pH, EC, OC, moisture, temperature, or diagnostic definition."
+    }
+  ]
+}

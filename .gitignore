@@ -1,7 +1,18 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-# dependencies
+# ==============================================================================
+# 1. Node.js / Next.js
+# ==============================================================================
+node_modules/
 /node_modules
+/.next/
+/out/
+/build/
+/dist/
+build/
+dist/
+/coverage
+/.vercel
 /.pnp
 .pnp.*
 .yarn/*
@@ -9,33 +20,111 @@
 !.yarn/plugins
 !.yarn/releases
 !.yarn/versions
+*.tsbuildinfo
+next-env.d.ts
+.eslintcache
 
-# testing
-/coverage
-
-# next.js
-/.next/
-/out/
-
-# production
-/build
-
-# misc
-.DS_Store
-*.pem
-
-# debug
+# Debug and runtime logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+*.log
 
-# env files (can opt-in for committing if needed)
+# ==============================================================================
+# 2. Python
+# ==============================================================================
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.venv*/
+/.venv-ml/
+venv/
+env/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ==============================================================================
+# 3. Environment Variables & Secrets
+# ==============================================================================
+.env
+.env.local
+.env.development.local
+.env.production.local
+.env.test.local
+.env*.local
 .env*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*secret*.json
+*credentials*.json
 
-# vercel
-.vercel
+# ==============================================================================
+# 4. Database, Backups & Local Persistent Volumes
+# ==============================================================================
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.dump
+*.pgdump
+*.bak
+*.sql.gz
+pgdata/
+postgres-data/
+docker-data/
 
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# ==============================================================================
+# 5. Machine Learning Checkpoints, Caches, Runtime Uploads & Oversized Raw Data
+#    - Preserves active production model weights required at runtime:
+#      * data/ml/models/image/model.pth (15.58 MB)
+#      * data/ml/models/tabular/model.joblib (0.98 MB)
+#      * data/ml/models/visible_deficiency/model.pth (15.57 MB)
+#    - Ignores resumable checkpoints, superseded candidates (>50-180 MB),
+#      runtime Grad-CAM uploads, and giant (>100 MB - 1 GB) uncurated datasets.
+# ==============================================================================
+**/best_checkpoint.pth
+**/last_checkpoint.pth
+**/*.ckpt
+/data/ml/models/*-candidate/
+/data/ml/models/*-previous-*/
+
+# Runtime user image uploads and generated Grad-CAM / explainability outputs
+/data/uploads/
+/uploads/
+
+# Large uncurated / redundant / regenerable datasets exceeding GitHub limits
+/data/raw/*
+!/data/raw/README.md
+/data/curated/
+/data/curated-soil-types/
+/data/soil-download/
+/data/csv/soil-nutrient-analysis.csv
+/data/ml/raw/*
+!/data/ml/raw/nashik_deficiency_icar_labeled.csv
+!/data/ml/raw/nashik_deficiency_icar_labeled-label-verification.json
+
+# ML framework caches and experiment logs
+.cache/
+.torch/
+wandb/
+mlruns/
+
+# ==============================================================================
+# 6. OS & IDE Artifacts
+# ==============================================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+*.swp
+*.swo
